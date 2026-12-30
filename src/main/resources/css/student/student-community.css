@@ -1,0 +1,56 @@
+/* ========================================
+   ABOL - STUDENT COMMUNITY PAGE
+   ======================================== */
+
+.student-community-page {
+    -fx-spacing: 18px;
+}
+
+.community-peer-card {
+    -fx-padding: 18px;
+    -fx-min-height: 220px;
+}
+
+.community-peer-card:hover {
+    -fx-border-color: -fx-color-2;
+}
+
+.community-peer-avatar {
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-alignment: CENTER;
+    -fx-background-color: -fx-color-5;
+    -fx-background-radius: 50%;
+    -fx-text-fill: -fx-color-1;
+}
+
+.community-peer-name {
+    -fx-text-fill: -fx-color-1;
+}
+
+.community-availability-tag {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+    -fx-padding: 3px 9px;
+    -fx-background-radius: 999px;
+}
+
+.community-meta-icon {
+    -fx-icon-color: -fx-color-4;
+}
+
+.community-skill-chip {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: -fx-color-3;
+    -fx-padding: 3px 9px;
+    -fx-background-radius: 6px;
+}
+
+.community-skill-chip-more {
+    -fx-background-color: -fx-color-6;
+    -fx-text-fill: -fx-color-2;
+    -fx-padding: 3px 8px;
+    -fx-background-radius: 6px;
+}

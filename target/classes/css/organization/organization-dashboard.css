@@ -1,0 +1,634 @@
+
+/* ========================================
+   ABOL - ORGANIZATION DASHBOARD
+======================================== */
+
+
+/* ========================================
+   1. DASHBOARD CONTENT
+======================================== */
+
+.organization-dashboard-content {
+    -fx-spacing: 22px;
+}
+
+.organization-welcome-section {
+    -fx-spacing: 8px;
+}
+
+.organization-welcome-actions {
+    -fx-alignment: CENTER_LEFT;
+}
+
+
+/* ========================================
+   2. STATISTICS GRID
+======================================== */
+
+.organization-stats-grid {
+    -fx-hgap: 18px;
+    -fx-vgap: 18px;
+}
+
+.organization-stat-card {
+    -fx-pref-height: 150px;
+    -fx-min-height: 150px;
+    -fx-max-height: 150px;
+
+    -fx-padding: 20px;
+    -fx-spacing: 12px;
+
+    -fx-alignment: CENTER_LEFT;
+
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+
+    -fx-border-color: #E8EDF4;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+
+    -fx-cursor: hand;
+}
+
+.organization-stat-card:hover {
+    -fx-border-color: -fx-color-2;
+}
+
+
+/* Shared stat icon container and color tokens live in dashboard-common.css. */
+
+.organization-stat-icon {
+    -fx-icon-size: 19px;
+}
+
+
+/* Statistics Arrow */
+
+.organization-stat-arrow {
+    -fx-text-fill: #94A3B8;
+}
+
+
+/* Statistics Number */
+
+.organization-stat-card .stat-number {
+    -fx-text-fill: #142D4E;
+}
+
+
+/* Statistics Label */
+
+.organization-stat-card .stat-title {
+    -fx-text-fill: #64748B;
+}
+
+
+/* ========================================
+   3. TWO-COLUMN DASHBOARD SECTIONS
+======================================== */
+
+.organization-dashboard-sections {
+    -fx-spacing: 20px;
+    -fx-alignment: TOP_LEFT;
+}
+
+.organization-section-card {
+    -fx-padding: 20px;
+    -fx-spacing: 16px;
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.organization-section-header {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.organization-section-content {
+    -fx-spacing: 14px;
+}
+
+
+/* ========================================
+   4. RECRUITMENT OVERVIEW
+======================================== */
+
+.recruitment-status-grid {
+    -fx-hgap: 12px;
+    -fx-vgap: 12px;
+}
+
+.recruitment-status-card {
+    -fx-min-height: 100px;
+    -fx-pref-height: 100px;
+    -fx-max-height: 100px;
+    -fx-padding: 14px;
+    -fx-spacing: 7px;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.recruitment-status-card:hover {
+    -fx-border-color: derive(-fx-color-4, 45%);
+}
+
+.recruitment-status-label {
+    -fx-text-fill: -fx-color-3;
+}
+
+
+/* New */
+
+.recruitment-new {
+    -fx-background-color: #EFF6FF;
+}
+
+.recruitment-new .recruitment-status-number {
+    -fx-text-fill: #2563EB;
+}
+
+
+/* Under Review */
+
+.recruitment-under-review {
+    -fx-background-color: #FFF7ED;
+}
+
+.recruitment-under-review .recruitment-status-number {
+    -fx-text-fill: #EA580C;
+}
+
+
+/* Shortlisted */
+
+.recruitment-shortlisted {
+    -fx-background-color: #F5F3FF;
+}
+
+.recruitment-shortlisted .recruitment-status-number {
+    -fx-text-fill: #7C3AED;
+}
+
+
+/* Accepted */
+
+.recruitment-accepted {
+    -fx-background-color: #F0FDF4;
+}
+
+.recruitment-accepted .recruitment-status-number {
+    -fx-text-fill: #16A34A;
+}
+
+
+/* ========================================
+   5. RECOMMENDED STUDENT CARD
+======================================== */
+
+.recommended-student-card {
+    -fx-padding: 15px;
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-spacing: 13px;
+}
+
+.recommended-student-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 12px;
+}
+
+.recommended-student-avatar {
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-max-width: 44px;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-height: 44px;
+    -fx-background-color: #E8F0FF;
+    -fx-background-radius: 50%;
+    -fx-alignment: CENTER;
+    -fx-text-fill: #142D4E;
+}
+
+.recommended-student-details {
+    -fx-spacing: 4px;
+}
+
+.recommended-student-name {
+    -fx-text-fill: #142D4E;
+}
+
+.recommended-student-university {
+    -fx-text-fill: #64748B;
+}
+
+.recommended-student-information {
+    -fx-spacing: 12px;
+    -fx-alignment: TOP_LEFT;
+}
+
+.recommended-student-info-column {
+    -fx-spacing: 5px;
+}
+
+.recommended-student-info-title {
+    -fx-text-fill: #64748B;
+}
+
+.recommended-student-info-value {
+    -fx-text-fill: #26374A;
+}
+
+
+/* ========================================
+   6. STUDENT ACTION LINKS
+======================================== */
+
+.recommended-actions-divider {
+    -fx-background-color: #E8EDF4;
+}
+
+.recommended-student-actions {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 1px 0 1px 0;
+}
+
+.recommended-student-actions .common-link,
+.recommended-student-actions .recommended-action-link {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4px 2px;
+    -fx-text-fill: -fx-color-2;
+    -fx-cursor: hand;
+}
+
+.recommended-student-actions .recommended-action-link:hover {
+    -fx-text-fill: -fx-color-1;
+    -fx-underline: true;
+}
+
+.recommended-view-all-divider {
+    -fx-background-color: #E8EDF4;
+}
+
+
+/* ========================================
+   7. INTERNSHIP SELECTOR
+======================================== */
+
+.recommended-internship-selector {
+    -fx-spacing: 7px;
+}
+
+.recommended-internship-combo {
+    -fx-pref-height: 40px;
+    -fx-min-height: 40px;
+}
+
+
+/* ========================================
+   8. RECENT APPLICATIONS TABLE
+======================================== */
+
+/* Unified table rules live in dashboard-common.css section 5. */
+
+
+/* ========================================
+   9. APPLICATION STATUS INDICATORS
+======================================== */
+
+/* Unified application status dot and text rules live in dashboard-common.css section 5. */
+
+
+/* ========================================
+   10. RECOMMENDED STUDENT DIVIDER LINES
+======================================== */
+
+.recommended-actions-divider .line,
+.recommended-view-all-divider .line {
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* ========================================
+   11. CREATE INTERNSHIP FORM
+======================================== */
+
+.internship-form-grid {
+    -fx-hgap: 18px;
+    -fx-vgap: 18px;
+}
+
+.internship-form-field {
+    -fx-spacing: 8px;
+}
+
+
+/* ========================================
+   MANAGE INTERNSHIPS PAGE
+======================================== */
+
+/* ========================================
+   1. STATISTICS GRID
+======================================== */
+
+.organization-stats-grid {
+    -fx-padding: 0;
+}
+
+
+/* ========================================
+   2. SEARCH AND FILTER CONTAINER
+======================================== */
+
+.internship-search-box {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 12px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-spacing: 10px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.internship-search-box:hover {
+    -fx-border-color: -fx-control-border-hover;
+}
+
+.internship-search-box:focused-within {
+    -fx-border-color: -fx-control-border-focus;
+}
+
+.internship-search-box .text-field,
+.internship-search-box .text-field:hover,
+.internship-search-box .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-min-height: 0;
+    -fx-padding: 9px 0;
+    -fx-text-fill: -fx-color-1;
+    -fx-prompt-text-fill: -fx-control-prompt;
+}
+
+.internship-filter-button {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+}
+
+.internship-filter-button:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-border-color: -fx-color-2;
+}
+
+.internship-filter-button .ikonli-font-icon {
+    -fx-icon-color: -fx-color-3;
+    -fx-icon-size: 14px;
+}
+
+
+/* ========================================
+   3. STATUS TABS
+======================================== */
+
+.internship-status-tabs {
+    -fx-spacing: 8;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.internship-status-tab {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-4;
+    -fx-padding: 8px 16px;
+    -fx-min-height: 36px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.internship-status-tab:hover {
+    -fx-background-color: -fx-control-bg-hover;
+    -fx-text-fill: -fx-color-1;
+}
+
+.internship-status-tab-active {
+    -fx-background-color: -fx-color-6;
+    -fx-border-color: -fx-color-5;
+    -fx-text-fill: -fx-color-2;
+}
+
+
+/* ========================================
+   4. INTERNSHIP CARD
+======================================== */
+
+.managed-internship-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 20px;
+    -fx-spacing: 16px;
+}
+
+.managed-internship-card:hover {
+    -fx-border-color: -fx-color-2;
+}
+
+
+/* ========================================
+   5. INTERNSHIP STATUS LABEL
+======================================== */
+
+.internship-status-label {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+    -fx-background-radius: 999px;
+    -fx-padding: 4px 10px;
+}
+
+.internship-status-active {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+}
+
+.internship-status-closed {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #64748B;
+}
+
+
+/* ========================================
+   6. INTERNSHIP INFORMATION
+======================================== */
+
+.managed-internship-information {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 14px;
+    -fx-spacing: 12px;
+}
+
+.internship-info-item {
+    -fx-spacing: 5;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.internship-info-title {
+    -fx-text-fill: #94A3B8;
+}
+
+.internship-info-value {
+    -fx-text-fill: #26374A;
+}
+
+
+/* ========================================
+   7. INTERNSHIP ACTION BUTTONS
+======================================== */
+
+.internship-action-button {
+    -fx-background-color: -fx-control-bg-hover;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+}
+
+.internship-action-button:hover {
+    -fx-background-color: #E8F0FF;
+}
+
+.internship-action-button .ikonli-font-icon {
+    -fx-icon-size: 14px;
+    -fx-icon-color: #475569;
+}
+
+
+/* Edit */
+
+.internship-action-edit:hover {
+    -fx-background-color: #E8F0FF;
+}
+
+.internship-action-edit:hover .ikonli-font-icon {
+    -fx-icon-color: #2563EB;
+}
+
+
+/* View */
+
+.internship-action-view:hover {
+    -fx-background-color: #E0F2FE;
+}
+
+.internship-action-view:hover .ikonli-font-icon {
+    -fx-icon-color: #0284C7;
+}
+
+
+/* Close */
+
+.internship-action-close:hover {
+    -fx-background-color: #FFF4E5;
+}
+
+.internship-action-close:hover .ikonli-font-icon {
+    -fx-icon-color: #D97706;
+}
+
+
+/* Delete */
+
+.internship-action-delete:hover {
+    -fx-background-color: #FEE2E2;
+}
+
+.internship-action-delete:hover .ikonli-font-icon {
+    -fx-icon-color: #DC2626;
+}
+
+
+/* Disabled Action */
+
+.internship-action-button:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+}
+
+
+/* ========================================
+   8. PAGINATION
+======================================== */
+
+.internship-pagination-button {
+    -fx-background-color: -fx-control-bg;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: -fx-color-3;
+    -fx-padding: 7px 12px;
+    -fx-cursor: hand;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+}
+
+.internship-pagination-button:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-border-color: -fx-color-2;
+    -fx-text-fill: -fx-color-2;
+}
+
+.internship-pagination-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+
+/* ========================================
+   9. EMPTY STATE
+======================================== */
+
+.internship-empty-state {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 35px;
+    -fx-alignment: CENTER;
+    -fx-spacing: 10px;
+}

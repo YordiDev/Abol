@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18" styleClass="page-content, student-overview-page" stylesheets="@../../css/common.css, @../../css/dashboard-common.css, @../../css/student/student-overview.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.abol.fxml.student.StudentOverviewController">
+    <VBox spacing="6">
+        <Label styleClass="common-heading, page-heading" text="Welcome Back!" wrapText="true" />
+        <Label styleClass="common-text, body-text" text="Discover opportunities and take the next step in your career." wrapText="true" />
+    </VBox>
+</VBox>

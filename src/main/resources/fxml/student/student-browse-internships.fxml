@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18" styleClass="page-content, student-browse-page" stylesheets="@../../css/common.css, @../../css/dashboard-common.css, @../../css/student/student-browse-internships.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.abol.fxml.student.StudentBrowseInternshipsController">
+    <VBox spacing="6">
+        <Label styleClass="common-heading, page-heading" text="Browse Internships" wrapText="true" />
+        <Label styleClass="common-text, body-text" text="Explore active internship opportunities and find your best match." wrapText="true" />
+    </VBox>
+</VBox>

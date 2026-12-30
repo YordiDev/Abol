@@ -1,0 +1,8 @@
+/* ========================================
+   ABOL - ORGANIZATION OVERVIEW PAGE
+   Shared shell & card rules live in dashboard-common.css and organization-dashboard.css.
+======================================== */
+
+.organization-overview-page {
+    -fx-spacing: 22px;
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18" styleClass="page-content, organization-find-students-page" stylesheets="@../../css/common.css, @../../css/dashboard-common.css, @../../css/organization/organization-dashboard.css, @../../css/organization/organization-find-students.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.abol.fxml.organization.OrganizationFindStudentsController">
+    <VBox spacing="6">
+        <Label styleClass="common-heading, page-heading" text="Find Students" wrapText="true" />
+        <Label styleClass="common-text, body-text" text="Discover students matched to your active internship listings." wrapText="true" />
+    </VBox>
+</VBox>
