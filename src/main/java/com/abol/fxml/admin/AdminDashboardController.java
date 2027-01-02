@@ -156,8 +156,8 @@ public class AdminDashboardController extends BaseDashboardController {
         kpiGrid.setHgap(18);
         kpiGrid.setVgap(18);
         DashboardViews.addEqualColumns(kpiGrid, 3);
-        kpiGrid.add(buildKpiCard("Students", students, FontAwesomeSolid.USER_GRADUATE, "stat-icon-blue", this::showUsers), 0, 0);
-        kpiGrid.add(buildKpiCard("Organizations", organizations, FontAwesomeSolid.BUILDING, "stat-icon-purple", this::showUsers), 1, 0);
+        kpiGrid.add(buildKpiCard("Students", students, FontAwesomeSolid.USER_GRADUATE, "stat-icon-blue", () -> showUsers("STUDENT")), 0, 0);
+        kpiGrid.add(buildKpiCard("Organizations", organizations, FontAwesomeSolid.BUILDING, "stat-icon-purple", () -> showUsers("ORGANIZATION")), 1, 0);
         kpiGrid.add(buildKpiCard("Internships", internships, FontAwesomeSolid.BRIEFCASE, "stat-icon-cyan", this::showInternships), 2, 0);
         kpiGrid.add(buildKpiCard("Applications", applications, FontAwesomeSolid.FILE_ALT, "stat-icon-green", this::showApplications), 0, 1);
         kpiGrid.add(buildKpiCard("Reviews", reviews, FontAwesomeSolid.STAR, "stat-icon-amber", this::showReviews), 1, 1);
@@ -185,6 +185,10 @@ public class AdminDashboardController extends BaseDashboardController {
 
     @FXML
     private void showUsers() {
+        showUsers("All Roles");
+    }
+
+    private void showUsers(String initialRoleFilter) {
         setActiveButton(usersButton);
         refreshNotificationBadge();
         clearPage();
@@ -194,7 +198,8 @@ public class AdminDashboardController extends BaseDashboardController {
                 "View and moderate all Student, Organization, and Admin accounts."
         );
 
-        String[] selectedRole = {"All Roles"};
+        String initialRole = TextUtils.safeOrFallback(initialRoleFilter, "All Roles");
+        String[] selectedRole = {initialRole};
         String[] selectedSort = {"Name A-Z"};
         int[] currentPage = {1};
 
@@ -202,7 +207,7 @@ public class AdminDashboardController extends BaseDashboardController {
                 "Search users by name or email...",
                 ""
         );
-        Button filterBtn = FilterBarHelper.createFilterButton(0);
+        Button filterBtn = FilterBarHelper.createFilterButton("All Roles".equals(initialRole) ? 0 : 1);
         ComboBox<String> sortCombo = FilterBarHelper.createSortCombo(
                 selectedSort[0],
                 "Name A-Z",
@@ -212,7 +217,7 @@ public class AdminDashboardController extends BaseDashboardController {
         HBox toolbar = FilterBarHelper.createToolbar(search.box, filterBtn, sortCombo);
 
         ComboBox<String> roleCombo = FilterBarHelper.createFilterCombo(
-                "All Roles",
+                initialRole,
                 "All Roles",
                 "STUDENT",
                 "ORGANIZATION",
@@ -270,7 +275,7 @@ public class AdminDashboardController extends BaseDashboardController {
                 );
             } else {
                 for (Account account : pageResult.getItems()) {
-                    listBox.getChildren().add(buildAccountCard(account, resolveAccountName(account)));
+                    listBox.getChildren().add(buildAccountCard(account, resolveAccountName(account), selectedRole[0]));
                 }
             }
 
@@ -332,7 +337,7 @@ public class AdminDashboardController extends BaseDashboardController {
         scrollToTop();
     }
 
-    private HBox buildAccountCard(Account account, String name) {
+    private HBox buildAccountCard(Account account, String name, String activeRoleFilter) {
         Label avatar = new Label(TextUtils.extractInitials(name, "US"));
         avatar.setFont(AppFonts.poppinsSemiBold(12));
         avatar.getStyleClass().add("review-avatar");
@@ -392,7 +397,7 @@ public class AdminDashboardController extends BaseDashboardController {
                 }
                 try {
                     AccountStorage.deleteAccount(account.getEmail());
-                    showUsers();
+                    showUsers(activeRoleFilter);
                 } catch (IOException exception) {
                     AlertUtils.showError("Admin Error", "Delete Failed", "Unable to remove this account.");
                 }

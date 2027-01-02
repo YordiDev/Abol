@@ -535,7 +535,7 @@ public final class StudentBrowseInternshipsController {
         }
     }
 
-    private static final class AllInternshipsPage extends StudentInternshipPage {
+    abstract static class FilterableInternshipPage extends StudentInternshipPage {
         private boolean filtersExpanded = false;
         private String searchQuery = "";
         private String sortOption = "Best Match";
@@ -552,34 +552,22 @@ public final class StudentBrowseInternshipsController {
         private String filterLanguage = "All";
 
         private Label countLabel;
+        private final RecommendationStrategy recommendationStrategy = new PreferenceMatchStrategy();
 
-        AllInternshipsPage(StudentDashboardContext context) {
+        protected FilterableInternshipPage(StudentDashboardContext context) {
             super(context);
         }
 
-        @Override
-        protected String getPageTitle() {
-            return "Browse Internships";
+        protected String getSearchPrompt() {
+            return "Search internships by title, organization, or skill...";
         }
 
-        @Override
-        protected String getPageSubtitle() {
-            return "Explore active internship opportunities and find your best match.";
+        protected boolean showScopeFilter() {
+            return false;
         }
 
-        @Override
-        protected String getEmptyTitle() {
-            return "No Internships Found";
-        }
-
-        @Override
-        protected String getEmptyDescription() {
-            return "Try adjusting your search keywords or clearing your active filters.";
-        }
-
-        @Override
-        protected List<Internship> loadInternships() {
-            return loadActiveInternships();
+        protected boolean hasActiveCriteria() {
+            return !searchQuery.isEmpty() || countActiveFilters() > 0;
         }
 
         @Override
@@ -591,8 +579,9 @@ public final class StudentBrowseInternshipsController {
 
         @Override
         protected Node buildControlsBar() {
+            boolean includeScope = showScopeFilter();
             FilterBarHelper.SearchBox search = FilterBarHelper.createSearchBox(
-                    "Search internships by title, organization, or skill...",
+                    getSearchPrompt(),
                     searchQuery
             );
             Button filterBtn = FilterBarHelper.createFilterButton(countActiveFilters());
@@ -608,16 +597,18 @@ public final class StudentBrowseInternshipsController {
 
             HBox toolbar = FilterBarHelper.createToolbar(search.box, filterBtn, sortCombo);
 
-            List<Internship> all = loadActiveInternships();
+            List<Internship> all = loadInternships();
             Set<String> fieldOptions = collectFieldOptions(all);
             Set<String> locationOptions = InternshipFilterUtils.distinctValues(all, Internship::getLocation);
             Set<String> durationOptions = InternshipFilterUtils.distinctValues(all, Internship::getDuration);
 
-            ComboBox<String> scopeCombo = FilterBarHelper.createFilterCombo(
-                    selectedScope,
-                    "All Internships",
-                    "Recommended Matches"
-            );
+            ComboBox<String> scopeCombo = includeScope
+                    ? FilterBarHelper.createFilterCombo(
+                            selectedScope,
+                            "All Internships",
+                            "Recommended Matches"
+                    )
+                    : null;
             ComboBox<String> arrangementCombo = FilterBarHelper.createFilterCombo(
                     selectedArrangement,
                     "All",
@@ -684,16 +675,28 @@ public final class StudentBrowseInternshipsController {
             minPositionsField.getStyleClass().add("flat-input");
 
             GridPane grid = FilterBarHelper.buildFilterGrid(3);
-            grid.add(FilterBarHelper.labeledFilter("View", scopeCombo), 0, 0);
-            grid.add(FilterBarHelper.labeledFilter("Working Arrangement", arrangementCombo), 1, 0);
-            grid.add(FilterBarHelper.labeledFilter("Preferred Field", preferredFieldsCombo), 2, 0);
-            grid.add(FilterBarHelper.labeledFilter("Location", locationCombo), 0, 1);
-            grid.add(FilterBarHelper.labeledFilter("Duration", durationCombo), 1, 1);
-            grid.add(FilterBarHelper.labeledFilter("Compensation", compensationCombo), 2, 1);
-            grid.add(FilterBarHelper.labeledFilter("Time Commitment", timeCommitmentCombo), 0, 2);
-            grid.add(FilterBarHelper.labeledFilter("Experience Level", experienceLevelCombo), 1, 2);
-            grid.add(FilterBarHelper.labeledFilter("Language", languageCombo), 2, 2);
-            grid.add(FilterBarHelper.labeledFilter("Minimum Positions", minPositionsField), 0, 3);
+            int cell = 0;
+            if (includeScope) {
+                grid.add(FilterBarHelper.labeledFilter("View", scopeCombo), cell % 3, cell / 3);
+                cell++;
+            }
+            grid.add(FilterBarHelper.labeledFilter("Working Arrangement", arrangementCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Preferred Field", preferredFieldsCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Location", locationCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Duration", durationCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Compensation", compensationCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Time Commitment", timeCommitmentCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Experience Level", experienceLevelCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Language", languageCombo), cell % 3, cell / 3);
+            cell++;
+            grid.add(FilterBarHelper.labeledFilter("Minimum Positions", minPositionsField), cell % 3, cell / 3);
 
             VBox filterPanel = FilterBarHelper.buildFilterPanel(
                     grid,
@@ -712,7 +715,9 @@ public final class StudentBrowseInternshipsController {
                         sortOption = "Best Match";
 
                         search.field.clear();
-                        scopeCombo.setValue("All Internships");
+                        if (scopeCombo != null) {
+                            scopeCombo.setValue("All Internships");
+                        }
                         arrangementCombo.setValue("All");
                         preferredFieldsCombo.setValue("All");
                         locationCombo.setValue("All");
@@ -738,7 +743,9 @@ public final class StudentBrowseInternshipsController {
                                 throw new IllegalArgumentException("Minimum positions must be 0 or greater.");
                             }
 
-                            selectedScope = TextUtils.safeOrFallback(scopeCombo.getValue(), "All Internships");
+                            if (scopeCombo != null) {
+                                selectedScope = TextUtils.safeOrFallback(scopeCombo.getValue(), "All Internships");
+                            }
                             selectedArrangement = TextUtils.safeOrFallback(arrangementCombo.getValue(), "All");
                             filterPreferredField = TextUtils.safeOrFallback(preferredFieldsCombo.getValue(), "All");
                             filterLocation = TextUtils.safeOrFallback(locationCombo.getValue(), "All");
@@ -792,12 +799,10 @@ public final class StudentBrowseInternshipsController {
             return new VBox(14, toolbar, filterPanel, countLabel);
         }
 
-        private final RecommendationStrategy recommendationStrategy = new PreferenceMatchStrategy();
-
         @Override
         protected List<Internship> filterInternships(List<Internship> source) {
             Set<String> keywords = collectStudentKeywords(context);
-            boolean recommendedOnly = "Recommended Matches".equals(selectedScope);
+            boolean recommendedOnly = showScopeFilter() && "Recommended Matches".equals(selectedScope);
             return InternshipFilterUtils.filter(source, internship ->
                     (!recommendedOnly || recommendationStrategy.score(
                             internship,
@@ -861,7 +866,7 @@ public final class StudentBrowseInternshipsController {
 
         private int countActiveFilters() {
             int count = 0;
-            if (!"All Internships".equals(selectedScope)) count++;
+            if (showScopeFilter() && !"All Internships".equals(selectedScope)) count++;
             if (!isAll(selectedArrangement)) count++;
             if (!isAll(filterPreferredField)) count++;
             if (!isAll(filterLocation)) count++;
@@ -880,6 +885,43 @@ public final class StudentBrowseInternshipsController {
 
         private static String formatResultCount(int count) {
             return count + (count == 1 ? " internship found" : " internships found");
+        }
+    }
+
+    private static final class AllInternshipsPage extends FilterableInternshipPage {
+
+        AllInternshipsPage(StudentDashboardContext context) {
+            super(context);
+        }
+
+        @Override
+        protected String getPageTitle() {
+            return "Browse Internships";
+        }
+
+        @Override
+        protected String getPageSubtitle() {
+            return "Explore active internship opportunities and find your best match.";
+        }
+
+        @Override
+        protected String getEmptyTitle() {
+            return "No Internships Found";
+        }
+
+        @Override
+        protected String getEmptyDescription() {
+            return "Try adjusting your search keywords or clearing your active filters.";
+        }
+
+        @Override
+        protected boolean showScopeFilter() {
+            return true;
+        }
+
+        @Override
+        protected List<Internship> loadInternships() {
+            return loadActiveInternships();
         }
     }
 

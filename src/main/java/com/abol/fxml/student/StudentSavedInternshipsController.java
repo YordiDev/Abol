@@ -17,7 +17,7 @@ public final class StudentSavedInternshipsController {
     }
 
     private static final class SavedInternshipsPage
-            extends StudentBrowseInternshipsController.StudentInternshipPage {
+            extends StudentBrowseInternshipsController.FilterableInternshipPage {
 
         SavedInternshipsPage(StudentDashboardContext context) {
             super(context);
@@ -34,13 +34,22 @@ public final class StudentSavedInternshipsController {
         }
 
         @Override
+        protected String getSearchPrompt() {
+            return "Search saved internships by title, organization, or skill...";
+        }
+
+        @Override
         protected String getEmptyTitle() {
-            return "No Saved Internships Yet";
+            return hasActiveCriteria()
+                    ? "No Matching Saved Internships"
+                    : "No Saved Internships Yet";
         }
 
         @Override
         protected String getEmptyDescription() {
-            return "Bookmark internships while browsing to keep them saved here.";
+            return hasActiveCriteria()
+                    ? "Try adjusting your search keywords or clearing your active filters."
+                    : "Bookmark internships while browsing to keep them saved here.";
         }
 
         @Override
@@ -53,7 +62,6 @@ public final class StudentSavedInternshipsController {
 
         @Override
         protected void onAfterSaveToggled() {
-
             refreshCards();
         }
     }

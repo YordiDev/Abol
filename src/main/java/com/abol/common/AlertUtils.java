@@ -1,5 +1,7 @@
 package com.abol.common;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -7,15 +9,18 @@ import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Screen;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
@@ -25,6 +30,7 @@ public final class AlertUtils {
 
     private static final String COMMON_CSS = "/css/common.css";
     private static final String DASHBOARD_CSS = "/css/dashboard-common.css";
+    private static final String LOGO_PATH = "/images/logo.png";
     private static final String DIALOG_STYLE_CLASS = "abol-dialog";
     private static final double DEFAULT_ALERT_MIN_WIDTH = 440;
     private static final double MAX_SCREEN_WIDTH_RATIO = 0.90;
@@ -32,6 +38,9 @@ public final class AlertUtils {
     private static final int LONG_MESSAGE_CHAR_THRESHOLD = 260;
     private static final int LONG_MESSAGE_LINE_THRESHOLD = 6;
     private static final double LONG_ALERT_VIEWPORT_HEIGHT = 380;
+
+    private static Image appIcon;
+    private static boolean appIconLoaded;
 
     private AlertUtils() {
     }
@@ -152,13 +161,16 @@ public final class AlertUtils {
         dialogPane.setMinHeight(Region.USE_PREF_SIZE);
         attachStylesheet(dialogPane, COMMON_CSS);
         attachStylesheet(dialogPane, DASHBOARD_CSS);
+        attachWindowIcon(dialogPane);
         dialogPane.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
                 applyDialogFonts(dialogPane);
                 Window window = newScene.getWindow();
                 if (window != null) {
+                    applyAppIcon(window);
                     window.showingProperty().addListener((wObs, wasShowing, isShowing) -> {
                         if (isShowing) {
+                            applyAppIcon(window);
                             Platform.runLater(() -> {
                                 applyDialogFonts(dialogPane);
                                 fitWindowToContent(dialogPane, window);
@@ -169,12 +181,16 @@ public final class AlertUtils {
                 Platform.runLater(() -> {
                     applyDialogFonts(dialogPane);
                     if (newScene.getWindow() != null) {
+                        applyAppIcon(newScene.getWindow());
                         fitWindowToContent(dialogPane, newScene.getWindow());
                     }
                 });
             }
         });
-        Platform.runLater(() -> applyDialogFonts(dialogPane));
+        Platform.runLater(() -> {
+            applyDialogFonts(dialogPane);
+            attachWindowIcon(dialogPane);
+        });
     }
 
     public static void styleDialogPane(DialogPane dialogPane, FontAwesomeSolid iconType) {
@@ -316,6 +332,40 @@ public final class AlertUtils {
         StackPane badge = new StackPane(icon);
         badge.getStyleClass().addAll("abol-dialog-icon-badge", badgeVariantClass);
         return badge;
+    }
+
+    private static void attachWindowIcon(DialogPane dialogPane) {
+        if (dialogPane == null) {
+            return;
+        }
+        Scene scene = dialogPane.getScene();
+        if (scene != null) {
+            applyAppIcon(scene.getWindow());
+        }
+    }
+
+    private static void applyAppIcon(Window window) {
+        if (!(window instanceof Stage stage)) {
+            return;
+        }
+        Image icon = getAppIcon();
+        if (icon != null && !stage.getIcons().contains(icon)) {
+            stage.getIcons().add(icon);
+        }
+    }
+
+    private static Image getAppIcon() {
+        if (!appIconLoaded) {
+            appIconLoaded = true;
+            try (InputStream stream = AlertUtils.class.getResourceAsStream(LOGO_PATH)) {
+                if (stream != null) {
+                    appIcon = new Image(stream);
+                }
+            } catch (IOException ignored) {
+                appIcon = null;
+            }
+        }
+        return appIcon;
     }
 
     private static void attachStylesheet(DialogPane dialogPane, String path) {
