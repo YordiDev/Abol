@@ -14,6 +14,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -39,6 +41,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class MessagingPanelHelper {
 
+    private static final Logger LOGGER = Logger.getLogger(MessagingPanelHelper.class.getName());
     private static final DateTimeFormatter TIME_FORMAT =
             DateTimeFormatter.ofPattern("dd MMM, HH:mm", Locale.ENGLISH);
 
@@ -271,13 +274,13 @@ public final class MessagingPanelHelper {
             List<MessageRequest> pendingIncoming = new ArrayList<>();
             try {
                 historyPartners.putAll(MessageStorage.getConversationPartners(currentUserEmail));
-            } catch (IOException ignored) {
-
+            } catch (IOException exception) {
+                LOGGER.log(Level.WARNING, "Failed to load conversation partners for " + currentUserEmail, exception);
             }
             try {
                 pendingIncoming.addAll(MessageRequestStorage.getPendingIncoming(currentUserEmail));
-            } catch (IOException ignored) {
-
+            } catch (IOException exception) {
+                LOGGER.log(Level.WARNING, "Failed to load pending message requests for " + currentUserEmail, exception);
             }
 
             if (historyPartners.isEmpty() && pendingIncoming.isEmpty()) {
@@ -466,8 +469,8 @@ public final class MessagingPanelHelper {
                                 : TextUtils.safeOrFallback(firstReq.getSenderName(), activeEmail[0]);
                     }
                 }
-            } catch (IOException ignored) {
-
+            } catch (IOException exception) {
+                LOGGER.log(Level.WARNING, "Failed to select initial conversation for " + currentUserEmail, exception);
             }
         }
 
@@ -571,8 +574,8 @@ public final class MessagingPanelHelper {
                     }
                 }
             }
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load accepted message contacts for " + currentUserEmail, exception);
         }
         return new ArrayList<>(accepted.values());
     }
@@ -792,7 +795,8 @@ public final class MessagingPanelHelper {
                 text = text.substring(0, 38) + "...";
             }
             return prefix + text;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load last message preview for " + userEmail + " and " + partnerEmail, exception);
             return "No messages yet";
         }
     }

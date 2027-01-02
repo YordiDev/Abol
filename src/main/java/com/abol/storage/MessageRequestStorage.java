@@ -13,8 +13,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class MessageRequestStorage {
+
+    private static final Logger LOGGER = Logger.getLogger(MessageRequestStorage.class.getName());
 
     private static final String FILE_PATH = "data/messages/message_requests.properties";
     private static final String COUNT_KEY = "request.count";
@@ -108,7 +112,8 @@ public final class MessageRequestStorage {
                 }
             }
             return pending != null ? pending : declined;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to look up message request", exception);
             return null;
         }
     }
@@ -166,7 +171,8 @@ public final class MessageRequestStorage {
         }
         try {
             return MessageRequestStatus.valueOf(raw.trim().toUpperCase(Locale.ROOT));
-        } catch (IllegalArgumentException ignored) {
+        } catch (IllegalArgumentException exception) {
+            LOGGER.log(Level.FINE, "Invalid message request status: " + raw, exception);
             return MessageRequestStatus.PENDING;
         }
     }
@@ -177,7 +183,8 @@ public final class MessageRequestStorage {
         }
         try {
             return LocalDateTime.parse(raw.trim());
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException exception) {
+            LOGGER.log(Level.FINE, "Invalid message request timestamp: " + raw, exception);
             return LocalDateTime.now();
         }
     }
@@ -188,7 +195,8 @@ public final class MessageRequestStorage {
         }
         try {
             return LocalDateTime.parse(raw.trim());
-        } catch (RuntimeException ignored) {
+        } catch (RuntimeException exception) {
+            LOGGER.log(Level.FINE, "Invalid optional message request timestamp: " + raw, exception);
             return null;
         }
     }

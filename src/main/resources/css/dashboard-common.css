@@ -66,7 +66,7 @@
 }
 
 .top-icon-button:hover {
-    -fx-background-color: -fx-color-5;
+    -fx-background-color: -fx-color-6;
 }
 
 .top-icon-button .ikonli-font-icon {
@@ -176,18 +176,8 @@
    4. DASHBOARD CONTENT
 ======================================== */
 
-.page-heading,
 .hero-heading {
     -fx-text-fill: -fx-color-1;
-}
-
-.section-heading {
-    -fx-text-fill: -fx-color-1;
-}
-
-.body-text,
-.hero-description {
-    -fx-text-fill: -fx-color-4;
 }
 
 .hero-banner {
@@ -392,7 +382,7 @@
 .applications-table .table-row-cell:filled:hover,
 .common-table .table-row-cell:filled:hover,
 .application-table-row:hover {
-    -fx-background-color: #F8FAFC;
+    -fx-background-color: -fx-control-bg-muted;
 }
 
 .applications-table .table-row-cell:filled:selected,
@@ -620,33 +610,6 @@
     -fx-text-fill: -fx-color-1;
 }
 
-.review-slider-section {
-    -fx-spacing: 12px;
-}
-
-.review-average-badge {
-    -fx-alignment: CENTER_RIGHT;
-    -fx-spacing: 8px;
-    -fx-padding: 6px 12px;
-    -fx-background-color: white;
-    -fx-border-color: #E8EDF4;
-    -fx-border-width: 1px;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
-}
-
-.review-slider-container {
-    -fx-spacing: 10px;
-}
-
-.star-filled {
-    -fx-icon-color: #F59E0B;
-}
-
-.star-empty {
-    -fx-icon-color: #CBD5E1;
-}
-
 .star-picker-button {
     -fx-background-color: transparent;
     -fx-padding: 4px;
@@ -761,7 +724,7 @@
 }
 
 .conversation-item:hover {
-    -fx-background-color: #F1F5F9;
+    -fx-background-color: -fx-control-bg-hover;
 }
 
 .conversation-item-active {
@@ -903,25 +866,6 @@
     -fx-cursor: default;
 }
 
-.danger-outline-button {
-    -fx-background-color: -fx-control-bg;
-    -fx-background-insets: 0;
-    -fx-border-color: -fx-danger-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-text-fill: -fx-danger-color;
-    -fx-padding: 8px 16px;
-    -fx-min-height: 40px;
-    -fx-pref-height: 40px;
-    -fx-cursor: hand;
-}
-
-.danger-outline-button:hover {
-    -fx-background-color: -fx-danger-bg-hover;
-    -fx-border-color: -fx-danger-color;
-}
-
 .status-tag {
     -fx-padding: 4px 10px;
     -fx-background-radius: 999px;
@@ -1042,7 +986,7 @@
 .directory-pagination-btn:hover {
     -fx-background-color: -fx-color-6;
     -fx-border-color: -fx-color-2;
-    -fx-text-fill: -fx-color-2;
+    -fx-text-fill: -fx-color-1;
 }
 
 .directory-pagination-btn:disabled {
@@ -1100,38 +1044,7 @@
 }
 
 /* ========================================
-   12. SHARED PROFILE FORM SECTIONS
-   ======================================== */
-
-.profile-section-card {
-    -fx-padding: 20px 22px;
-}
-
-.profile-readonly-field,
-.profile-readonly-field .content {
-    -fx-background-color: -fx-control-bg-hover;
-    -fx-text-fill: -fx-color-4;
-}
-
-.profile-summary-banner {
-    -fx-padding: 20px 24px;
-    -fx-background-color: -fx-color-6;
-    -fx-background-radius: 12px;
-}
-
-.profile-summary-avatar {
-    -fx-min-width: 56px;
-    -fx-pref-width: 56px;
-    -fx-min-height: 56px;
-    -fx-pref-height: 56px;
-    -fx-alignment: CENTER;
-    -fx-background-color: -fx-color-1;
-    -fx-background-radius: 50%;
-    -fx-text-fill: white;
-}
-
-/* ========================================
-   13. ADMIN DASHBOARD
+   12. ADMIN DASHBOARD
    ======================================== */
 
 .admin-role-tag {
@@ -1196,7 +1109,7 @@
 }
 
 .clickable-profile-link:hover {
-    -fx-text-fill: -fx-color-2;
+    -fx-text-fill: -fx-color-1;
     -fx-underline: true;
 }
 

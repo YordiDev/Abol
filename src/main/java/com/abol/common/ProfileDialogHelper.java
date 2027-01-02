@@ -16,6 +16,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
 import java.util.function.Consumer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -30,6 +32,8 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 
 public final class ProfileDialogHelper {
+
+    private static final Logger LOGGER = Logger.getLogger(ProfileDialogHelper.class.getName());
 
     private ProfileDialogHelper() {
     }
@@ -204,8 +208,8 @@ public final class ProfileDialogHelper {
                     true,
                     "Reviews & Ratings"
             ));
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load reviews for student " + cleanEmail, exception);
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -308,8 +312,8 @@ public final class ProfileDialogHelper {
                     false,
                     "Reviews & Ratings"
             ));
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load reviews for organization " + cleanEmail, exception);
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -388,8 +392,8 @@ public final class ProfileDialogHelper {
                     return account;
                 }
             }
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to look up account for " + email, exception);
         }
         return null;
     }
@@ -397,7 +401,8 @@ public final class ProfileDialogHelper {
     private static Properties loadStudentProfile(String email) {
         try {
             return StudentProfileStorage.loadProfile(email);
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load student profile for " + email, exception);
             return new Properties();
         }
     }
@@ -405,7 +410,8 @@ public final class ProfileDialogHelper {
     private static Properties loadOrgProfile(String email) {
         try {
             return OrganizationProfileStorage.loadProfile(email);
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load organization profile for " + email, exception);
             return new Properties();
         }
     }

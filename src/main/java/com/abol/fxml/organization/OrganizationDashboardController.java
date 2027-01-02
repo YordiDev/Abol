@@ -136,9 +136,13 @@ public class OrganizationDashboardController extends BaseDashboardController {
 
     @FXML
     void showManageInternships() {
+        showManageInternships("All");
+    }
+
+    void showManageInternships(String statusFilter) {
         setActiveButton(manageInternshipsButton);
         refreshNotificationBadge();
-        manageInternships.show();
+        manageInternships.show(statusFilter);
     }
 
     @FXML

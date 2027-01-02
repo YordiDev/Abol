@@ -11,8 +11,12 @@ import com.abol.storage.AccountStorage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class StudentMessagesController {
+
+    private static final Logger LOGGER = Logger.getLogger(StudentMessagesController.class.getName());
 
     private StudentDashboardContext context;
     private StudentDashboardController dashboard;
@@ -79,8 +83,8 @@ public final class StudentMessagesController {
                     ));
                 }
             }
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load contacts for student messaging", exception);
         }
         List<Contact> combined = new ArrayList<>(organizations.size() + peers.size());
         combined.addAll(organizations);

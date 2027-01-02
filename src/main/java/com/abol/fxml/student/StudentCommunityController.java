@@ -27,6 +27,8 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -48,6 +50,8 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class StudentCommunityController {
+
+    private static final Logger LOGGER = Logger.getLogger(StudentCommunityController.class.getName());
 
     private static final String ALL = "All";
     private static final int PAGE_SIZE = 6;
@@ -483,8 +487,8 @@ public final class StudentCommunityController {
                     true,
                     "Reviews & Ratings"
             ));
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load reviews for student " + peer.email, exception);
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -529,8 +533,8 @@ public final class StudentCommunityController {
                     peers.add(new PeerProfile(student, loadProfileCached(student.getEmail())));
                 }
             }
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load student peers", exception);
         }
         return peers;
     }

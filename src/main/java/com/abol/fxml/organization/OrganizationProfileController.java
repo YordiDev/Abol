@@ -17,6 +17,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -35,6 +37,8 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class OrganizationProfileController {
+
+    private static final Logger LOGGER = Logger.getLogger(OrganizationProfileController.class.getName());
 
     private OrganizationDashboardContext context;
     private OrganizationDashboardController dashboard;
@@ -309,8 +313,8 @@ public final class OrganizationProfileController {
                         )
                 );
             }
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load organization reviews", exception);
         }
         context.scrollToTop();
     }

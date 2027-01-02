@@ -16,6 +16,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -30,6 +32,7 @@ import javafx.stage.Stage;
 
 public class OrganizationProfileSetupController {
 
+    private static final Logger LOGGER = Logger.getLogger(OrganizationProfileSetupController.class.getName());
     private static final int DESCRIPTION_LIMIT = 1000;
 
     @FXML
@@ -470,7 +473,7 @@ public class OrganizationProfileSetupController {
             hideError();
         } catch (IOException exception) {
             showError("Could not load your existing organization profile.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to load organization profile", exception);
         }
     }
 
@@ -502,7 +505,7 @@ public class OrganizationProfileSetupController {
             SceneNavigator.setRoot(primaryStage, view.getRoot(), "ABOL - Login");
         } catch (IOException exception) {
             showError("Unable to return to the login screen.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to return to login screen", exception);
         }
     }
 
@@ -560,11 +563,11 @@ public class OrganizationProfileSetupController {
                 SceneNavigator.setRoot(primaryStage, view.getRoot(), "ABOL - Organization Dashboard");
             } catch (IOException exception) {
                 showError("Your profile was saved, but the dashboard could not be opened.");
-                exception.printStackTrace();
+                LOGGER.log(Level.SEVERE, "Failed to open organization dashboard after saving profile", exception);
             }
         } catch (IOException exception) {
             showError("Could not save your organization profile. Please try again.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to save organization profile", exception);
         }
     }
 

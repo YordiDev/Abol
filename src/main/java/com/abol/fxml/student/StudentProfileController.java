@@ -19,6 +19,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -39,6 +41,8 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class StudentProfileController {
+
+    private static final Logger LOGGER = Logger.getLogger(StudentProfileController.class.getName());
 
     private StudentDashboardContext context;
     private StudentDashboardController dashboard;
@@ -232,7 +236,8 @@ public final class StudentProfileController {
         if (!savedDate.isBlank()) {
             try {
                 dateOfBirthPicker.setValue(LocalDate.parse(savedDate));
-            } catch (DateTimeParseException ignored) {
+            } catch (DateTimeParseException exception) {
+                LOGGER.log(Level.FINE, "Invalid saved date of birth: " + savedDate, exception);
                 dateOfBirthPicker.setValue(null);
             }
         }
@@ -423,8 +428,8 @@ public final class StudentProfileController {
                         )
                 );
             }
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load student reviews", exception);
         }
         context.scrollToTop();
     }

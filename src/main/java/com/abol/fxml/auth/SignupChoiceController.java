@@ -5,6 +5,8 @@ import com.abol.common.AppFonts;
 import com.abol.common.SceneNavigator;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
@@ -17,6 +19,7 @@ import javafx.stage.Stage;
 
 public class SignupChoiceController {
 
+    private static final Logger LOGGER = Logger.getLogger(SignupChoiceController.class.getName());
     private static final PseudoClass PRESSED = PseudoClass.getPseudoClass("pressed");
 
     private Stage stage;
@@ -122,8 +125,8 @@ public class SignupChoiceController {
             controller.setApplication(stage, loginPage, signupChoicePage);
             SceneNavigator.setRoot(stage, view.getRoot(), null);
         } catch (IOException | IllegalStateException exception) {
-            exception.printStackTrace();
-            AlertUtils.showMessage(Alert.AlertType.ERROR, "Loading Error", exception.toString());
+            LOGGER.log(Level.SEVERE, "Failed to open student signup page", exception);
+            AlertUtils.showMessage(Alert.AlertType.ERROR, "Loading Error", "Unable to open the student signup page.");
         }
     }
 
@@ -135,8 +138,8 @@ public class SignupChoiceController {
             controller.setApplication(stage, loginPage, signupChoicePage);
             SceneNavigator.setRoot(stage, view.getRoot(), null);
         } catch (IOException | IllegalStateException exception) {
-            exception.printStackTrace();
-            AlertUtils.showMessage(Alert.AlertType.ERROR, "Loading Error", exception.toString());
+            LOGGER.log(Level.SEVERE, "Failed to open organization signup page", exception);
+            AlertUtils.showMessage(Alert.AlertType.ERROR, "Loading Error", "Unable to open the organization signup page.");
         }
     }
 

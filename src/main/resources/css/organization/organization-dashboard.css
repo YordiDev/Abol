@@ -25,6 +25,7 @@
 .organization-stats-grid {
     -fx-hgap: 18px;
     -fx-vgap: 18px;
+    -fx-padding: 0;
 }
 
 .organization-stat-card {
@@ -130,7 +131,7 @@
 }
 
 .recruitment-status-card:hover {
-    -fx-border-color: derive(-fx-color-4, 45%);
+    -fx-border-color: -fx-color-2;
 }
 
 .recruitment-status-label {
@@ -320,17 +321,7 @@
 ======================================== */
 
 /* ========================================
-   1. STATISTICS GRID
-======================================== */
-
-.organization-stats-grid {
-    -fx-padding: 0;
-}
-
-
-
-/* ========================================
-   4. INTERNSHIP CARD
+   1. INTERNSHIP CARD
 ======================================== */
 
 .managed-internship-card {
@@ -415,7 +406,7 @@
 }
 
 .internship-action-button:hover {
-    -fx-background-color: #E8F0FF;
+    -fx-background-color: -fx-color-6;
 }
 
 .internship-action-button .ikonli-font-icon {
@@ -428,35 +419,6 @@
 
 .internship-action-button:disabled {
     -fx-opacity: 0.4;
-    -fx-cursor: default;
-}
-
-
-/* ========================================
-   8. PAGINATION
-======================================== */
-
-.internship-pagination-button {
-    -fx-background-color: -fx-control-bg;
-    -fx-border-color: -fx-control-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-text-fill: -fx-color-3;
-    -fx-padding: 7px 12px;
-    -fx-cursor: hand;
-    -fx-min-width: 36px;
-    -fx-min-height: 36px;
-}
-
-.internship-pagination-button:hover {
-    -fx-background-color: -fx-color-6;
-    -fx-border-color: -fx-color-2;
-    -fx-text-fill: -fx-color-2;
-}
-
-.internship-pagination-button:disabled {
-    -fx-opacity: 0.45;
     -fx-cursor: default;
 }
 

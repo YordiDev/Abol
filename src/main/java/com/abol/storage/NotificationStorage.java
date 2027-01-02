@@ -11,8 +11,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class NotificationStorage {
+
+    private static final Logger LOGGER = Logger.getLogger(NotificationStorage.class.getName());
 
     private static final String FILE_PATH = "data/notifications/notifications.properties";
     private static final String COUNT_KEY = "notification.count";
@@ -40,7 +44,8 @@ public final class NotificationStorage {
                     false
             );
             saveNotification(notification);
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to create notification", exception);
 
         }
     }
@@ -111,7 +116,8 @@ public final class NotificationStorage {
                 }
             }
             return unread;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to count unread notifications", exception);
             return 0;
         }
     }

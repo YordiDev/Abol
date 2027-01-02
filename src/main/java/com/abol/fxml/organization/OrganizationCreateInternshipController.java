@@ -10,6 +10,8 @@ import com.abol.storage.InternshipStorage;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -22,10 +24,13 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-import static com.abol.fxml.organization.OrganizationViews.*;
+import static com.abol.common.DashboardViews.createButton;
+import static com.abol.common.DashboardViews.createLabel;
 import static com.abol.fxml.organization.OrganizationInternshipForm.*;
 
 public final class OrganizationCreateInternshipController {
+
+    private static final Logger LOGGER = Logger.getLogger(OrganizationCreateInternshipController.class.getName());
 
     private  OrganizationDashboardContext context;
     private  OrganizationDashboardController dashboard;
@@ -582,7 +587,7 @@ public final class OrganizationCreateInternshipController {
 
         } catch (IOException exception) {
 
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to publish internship", exception);
 
             showFormError(
                     "Unable to publish the internship. "

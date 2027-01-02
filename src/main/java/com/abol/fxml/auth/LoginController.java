@@ -20,6 +20,8 @@ import com.abol.storage.OrganizationProfileStorage;
 import com.abol.storage.StudentProfileStorage;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -42,6 +44,7 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 
 public class LoginController {
 
+    private static final Logger LOGGER = Logger.getLogger(LoginController.class.getName());
     private static final String PASSWORD_ICON_CLASS = "password-toggle-icon";
     private static final int PASSWORD_ICON_SIZE = 16;
 
@@ -260,7 +263,7 @@ public class LoginController {
             }
         } catch (IOException exception) {
             showError("Unable to open your account. Please try again.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to open account dashboard after login", exception);
         }
     }
 
@@ -409,7 +412,7 @@ public class LoginController {
                     "Unable To Open Signup",
                     "Unable to load the signup choice page."
             );
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to load signup choice page", exception);
         }
     }
 

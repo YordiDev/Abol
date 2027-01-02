@@ -3,8 +3,12 @@ package com.abol.common;
 import javafx.scene.text.Font;
 
 import java.io.InputStream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class AppFonts {
+
+    private static final Logger LOGGER = Logger.getLogger(AppFonts.class.getName());
 
     private static final String[] FONT_FILES = {
             "/fonts/Poppins-Thin.ttf",
@@ -28,8 +32,8 @@ public class AppFonts {
                 if (stream != null) {
                     Font.loadFont(stream, 14);
                 }
-            } catch (Exception ignored) {
-
+            } catch (Exception exception) {
+                LOGGER.log(Level.WARNING, "Failed to load font resource: " + fontPath, exception);
             }
         }
         fontsLoaded = true;

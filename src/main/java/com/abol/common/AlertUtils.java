@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -28,6 +30,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class AlertUtils {
 
+    private static final Logger LOGGER = Logger.getLogger(AlertUtils.class.getName());
     private static final String COMMON_CSS = "/css/common.css";
     private static final String DASHBOARD_CSS = "/css/dashboard-common.css";
     private static final String LOGO_PATH = "/images/logo.png";
@@ -361,7 +364,8 @@ public final class AlertUtils {
                 if (stream != null) {
                     appIcon = new Image(stream);
                 }
-            } catch (IOException ignored) {
+            } catch (IOException exception) {
+                LOGGER.log(Level.WARNING, "Failed to load application icon from " + LOGO_PATH, exception);
                 appIcon = null;
             }
         }

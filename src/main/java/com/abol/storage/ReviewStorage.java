@@ -21,8 +21,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class ReviewStorage {
+
+    private static final Logger LOGGER = Logger.getLogger(ReviewStorage.class.getName());
 
     private static final String FILE_PATH = "data/reviews/reviews.properties";
     private static final String COUNT_KEY = "review.count";
@@ -266,7 +270,8 @@ public final class ReviewStorage {
             List<WorkedPartner> result = new ArrayList<>(partners.values());
             result.sort(Comparator.comparing(WorkedPartner::getName, String.CASE_INSENSITIVE_ORDER));
             return result;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to resolve organization review lookup data", exception);
             return new ArrayList<>();
         }
     }
@@ -318,7 +323,8 @@ public final class ReviewStorage {
             List<WorkedPartner> result = new ArrayList<>(partners.values());
             result.sort(Comparator.comparing(WorkedPartner::getName, String.CASE_INSENSITIVE_ORDER));
             return result;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to resolve student review lookup data", exception);
             return new ArrayList<>();
         }
     }
@@ -351,7 +357,8 @@ public final class ReviewStorage {
             if (!profileName.isEmpty()) {
                 return profileName;
             }
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load organization profile for review display", exception);
 
         }
         return orgEmail;
@@ -364,7 +371,8 @@ public final class ReviewStorage {
             if (!profileName.isEmpty()) {
                 return profileName;
             }
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load student profile for review display", exception);
 
         }
         if (studentAccount != null) {

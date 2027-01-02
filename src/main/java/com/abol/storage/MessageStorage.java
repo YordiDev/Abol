@@ -13,8 +13,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class MessageStorage {
+
+    private static final Logger LOGGER = Logger.getLogger(MessageStorage.class.getName());
 
     private static final String FILE_PATH = "data/messages/messages.properties";
     private static final String COUNT_KEY = "message.count";
@@ -146,7 +150,8 @@ public final class MessageStorage {
                 }
             }
             return unread;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to count unread messages", exception);
             return 0;
         }
     }
@@ -165,7 +170,8 @@ public final class MessageStorage {
                 }
             }
             return unread;
-        } catch (IOException ignored) {
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to count unread messages from sender", exception);
             return 0;
         }
     }

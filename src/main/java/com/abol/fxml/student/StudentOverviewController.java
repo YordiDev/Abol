@@ -28,7 +28,13 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-import static com.abol.fxml.student.StudentViews.*;
+import static com.abol.common.DashboardViews.bodyText;
+import static com.abol.common.DashboardViews.emptyCard;
+import static com.abol.common.DashboardViews.heroDescription;
+import static com.abol.common.DashboardViews.heroHeading;
+import static com.abol.common.DashboardViews.primaryButton;
+import static com.abol.common.DashboardViews.sectionHeading;
+import static com.abol.common.DashboardViews.textButton;
 
 public final class StudentOverviewController {
 

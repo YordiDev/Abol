@@ -28,6 +28,8 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -49,6 +51,8 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public final class OrganizationFindStudentsController {
+
+    private static final Logger LOGGER = Logger.getLogger(OrganizationFindStudentsController.class.getName());
 
     static final String SCOPE_ALL_STUDENTS = "All Students";
     static final String SCOPE_RECOMMENDED_MATCHES = "Recommended Matches";
@@ -589,8 +593,8 @@ public final class OrganizationFindStudentsController {
                     true,
                     "Reviews & Ratings"
             ));
-        } catch (IOException ignored) {
-
+        } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load reviews for student " + data.email, exception);
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -645,8 +649,8 @@ public final class OrganizationFindStudentsController {
                         matchingSkills,
                         matchingSkills.size() * 2 + bonusScore
                 ));
-            } catch (IOException ignored) {
-
+            } catch (IOException exception) {
+                LOGGER.log(Level.WARNING, "Failed to load student profile while matching " + student.getEmail(), exception);
             }
         }
 

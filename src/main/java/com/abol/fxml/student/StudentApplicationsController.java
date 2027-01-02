@@ -15,6 +15,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -30,10 +32,12 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-import static com.abol.fxml.student.StudentViews.bodyText;
-import static com.abol.fxml.student.StudentViews.heading;
+import static com.abol.common.DashboardViews.bodyText;
+import static com.abol.common.DashboardViews.heading;
 
 public final class StudentApplicationsController {
+
+    private static final Logger LOGGER = Logger.getLogger(StudentApplicationsController.class.getName());
 
     private StudentDashboardContext context;
 
@@ -67,6 +71,7 @@ public final class StudentApplicationsController {
         try {
             return ApplicationStorage.loadApplicationsByStudent(studentEmail).size();
         } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to count applications for " + studentEmail, exception);
             return 0;
         }
     }
@@ -154,6 +159,7 @@ public final class StudentApplicationsController {
                 ));
             }
         } catch (IOException exception) {
+            LOGGER.log(Level.WARNING, "Failed to load student application rows", exception);
             return rows;
         }
 
@@ -169,7 +175,7 @@ public final class StudentApplicationsController {
                 }
             }
         } catch (IOException exception) {
-
+            LOGGER.log(Level.WARNING, "Failed to load internships map", exception);
         }
         return map;
     }

@@ -16,7 +16,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-import static com.abol.fxml.organization.OrganizationViews.*;
+import static com.abol.common.DashboardViews.addEqualColumns;
+import static com.abol.common.DashboardViews.createLabel;
+import static com.abol.fxml.organization.OrganizationViews.createSectionCard;
 
 final class OrganizationInternshipForm {
 

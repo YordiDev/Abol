@@ -17,6 +17,8 @@ import java.time.format.DateTimeParseException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -33,6 +35,7 @@ import javafx.stage.Stage;
 
 public class StudentProfileSetupController {
 
+    private static final Logger LOGGER = Logger.getLogger(StudentProfileSetupController.class.getName());
     private static final int BIOGRAPHY_LIMIT = 500;
 
     @FXML
@@ -531,7 +534,8 @@ public class StudentProfileSetupController {
             if (!dateOfBirth.isBlank()) {
                 try {
                     dateOfBirthPicker.setValue(LocalDate.parse(dateOfBirth));
-                } catch (DateTimeParseException ignored) {
+                } catch (DateTimeParseException exception) {
+                    LOGGER.log(Level.FINE, "Invalid saved date of birth: " + dateOfBirth, exception);
                     dateOfBirthPicker.setValue(null);
                 }
             }
@@ -578,7 +582,7 @@ public class StudentProfileSetupController {
             hideError();
         } catch (IOException exception) {
             showError("Unable to load your saved profile.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to load student profile", exception);
         }
     }
 
@@ -610,7 +614,7 @@ public class StudentProfileSetupController {
             SceneNavigator.setRoot(primaryStage, view.getRoot(), "ABOL - Login");
         } catch (IOException exception) {
             showError("Unable to return to the login screen.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to return to login screen", exception);
         }
     }
 
@@ -667,7 +671,7 @@ public class StudentProfileSetupController {
             SceneNavigator.setRoot(primaryStage, view.getRoot(), "ABOL - Student Dashboard");
         } catch (IOException exception) {
             showError("Unable to save your profile or open the dashboard.");
-            exception.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Failed to save student profile or open dashboard", exception);
         }
     }
 
