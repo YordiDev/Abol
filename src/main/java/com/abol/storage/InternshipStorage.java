@@ -242,4 +242,32 @@ private static final String FILE_PATH =
         saveProperties(properties);
     }
 
+    public static void updateOrganizationName(
+            String organizationEmail,
+            String newOrganizationName
+    ) throws IOException {
+        if (organizationEmail == null || organizationEmail.isBlank()
+                || newOrganizationName == null || newOrganizationName.isBlank()) {
+            return;
+        }
+        Properties properties = loadProperties();
+        int count = Integer.parseInt(properties.getProperty("internship.count", "0"));
+        boolean changed = false;
+        String targetEmail = organizationEmail.trim();
+        for (int i = 1; i <= count; i++) {
+            String prefix = "internship." + i + ".";
+            String savedEmail = properties.getProperty(prefix + "organizationEmail", "");
+            if (savedEmail.equalsIgnoreCase(targetEmail)) {
+                String currentName = properties.getProperty(prefix + "organizationName", "");
+                if (!newOrganizationName.equals(currentName)) {
+                    properties.setProperty(prefix + "organizationName", newOrganizationName);
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            saveProperties(properties);
+        }
+    }
+
 }

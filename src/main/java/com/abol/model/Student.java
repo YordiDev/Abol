@@ -35,6 +35,22 @@ public class Student extends Account {
         return fieldOfStudy;
     }
 
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setUniversity(String university) {
+        this.university = university;
+    }
+
+    public void setFieldOfStudy(String fieldOfStudy) {
+        this.fieldOfStudy = fieldOfStudy;
+    }
+
     @Override
     public String getRole() {
         return "STUDENT";

@@ -8,7 +8,10 @@ import com.abol.common.ProfileOptions;
 import com.abol.common.ReviewsPanelHelper;
 import com.abol.common.TextUtils;
 import com.abol.common.ValidationUtils;
+import com.abol.model.Internship;
 import com.abol.model.Review;
+import com.abol.storage.AccountStorage;
+import com.abol.storage.InternshipStorage;
 import com.abol.storage.OrganizationProfileStorage;
 import com.abol.storage.ReviewStorage;
 
@@ -428,8 +431,36 @@ public final class OrganizationProfileController {
         data.put("benefits", ComboBoxUtils.formatCommaSeparated(benefitsField.getText()));
         data.put("languages", ComboBoxUtils.formatCommaSeparated(languagesField.getText()));
 
+        String phone = TextUtils.safe(phoneField.getText());
+        String website = TextUtils.safe(websiteField.getText());
+
         try {
             OrganizationProfileStorage.saveProfile(context.organization.getEmail(), data);
+            AccountStorage.updateOrganizationAccount(
+                    context.organization.getEmail(),
+                    orgName,
+                    firstName,
+                    lastName,
+                    phone,
+                    website
+            );
+            InternshipStorage.updateOrganizationName(context.organization.getEmail(), orgName);
+
+            context.organization.setOrganizationName(orgName);
+            context.organization.setFirstName(firstName);
+            context.organization.setLastName(lastName);
+            context.organization.setPhone(phone);
+            context.organization.setWebsite(website);
+
+            if (context.internships != null) {
+                for (Internship internship : context.internships) {
+                    if (internship != null
+                            && context.organization.getEmail().equalsIgnoreCase(internship.getOrganizationEmail())) {
+                        internship.setOrganizationName(orgName);
+                    }
+                }
+            }
+
             editing = false;
             if (dashboard != null) {
                 dashboard.updateHeader();
@@ -437,6 +468,7 @@ public final class OrganizationProfileController {
             render();
             AlertUtils.showInfo("Profile Saved", "Changes Saved", "Your organization profile has been updated.");
         } catch (IOException exception) {
+            LOGGER.log(Level.SEVERE, "Failed to save organization profile", exception);
             showError("Unable to save your organization profile. Please try again.");
         }
     }

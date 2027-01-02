@@ -224,6 +224,62 @@ public class AccountStorage {
         return false;
     }
 
+    public static boolean updateOrganizationAccount(
+            String email,
+            String organizationName,
+            String firstName,
+            String lastName,
+            String phone,
+            String website
+    ) throws IOException {
+        if (email == null || email.isBlank()) {
+            return false;
+        }
+        Properties properties = loadProperties(ORGANIZATION_FILE);
+        int count = Integer.parseInt(properties.getProperty("account.count", "0"));
+        for (int i = 1; i <= count; i++) {
+            String prefix = "account." + i + ".";
+            String savedEmail = properties.getProperty(prefix + "email", "");
+            if (savedEmail.equalsIgnoreCase(email.trim())) {
+                properties.setProperty(prefix + "organizationName", organizationName == null ? "" : organizationName);
+                properties.setProperty(prefix + "firstName", firstName == null ? "" : firstName);
+                properties.setProperty(prefix + "lastName", lastName == null ? "" : lastName);
+                properties.setProperty(prefix + "phone", phone == null ? "" : phone);
+                properties.setProperty(prefix + "website", website == null ? "" : website);
+                saveProperties(ORGANIZATION_FILE, properties);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean updateStudentAccount(
+            String email,
+            String firstName,
+            String lastName,
+            String university,
+            String fieldOfStudy
+    ) throws IOException {
+        if (email == null || email.isBlank()) {
+            return false;
+        }
+        Properties properties = loadProperties(STUDENT_FILE);
+        int count = Integer.parseInt(properties.getProperty("account.count", "0"));
+        for (int i = 1; i <= count; i++) {
+            String prefix = "account." + i + ".";
+            String savedEmail = properties.getProperty(prefix + "email", "");
+            if (savedEmail.equalsIgnoreCase(email.trim())) {
+                properties.setProperty(prefix + "firstName", firstName == null ? "" : firstName);
+                properties.setProperty(prefix + "lastName", lastName == null ? "" : lastName);
+                properties.setProperty(prefix + "university", university == null ? "" : university);
+                properties.setProperty(prefix + "fieldOfStudy", fieldOfStudy == null ? "" : fieldOfStudy);
+                saveProperties(STUDENT_FILE, properties);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean deleteAccount(String email) throws IOException {
         if (email == null || email.isBlank()) {
             return false;

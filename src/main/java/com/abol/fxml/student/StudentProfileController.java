@@ -9,6 +9,7 @@ import com.abol.common.ReviewsPanelHelper;
 import com.abol.common.TextUtils;
 import com.abol.common.ValidationUtils;
 import com.abol.model.Review;
+import com.abol.storage.AccountStorage;
 import com.abol.storage.ReviewStorage;
 import com.abol.storage.StudentProfileStorage;
 
@@ -599,6 +600,21 @@ public final class StudentProfileController {
 
         try {
             StudentProfileStorage.saveProfile(context.currentStudent.getEmail(), updatedProfile);
+            String trimmedName = fullName.trim();
+            int spaceIndex = trimmedName.indexOf(' ');
+            String firstName = spaceIndex < 0 ? trimmedName : trimmedName.substring(0, spaceIndex).trim();
+            String lastName = spaceIndex < 0 ? "" : trimmedName.substring(spaceIndex + 1).trim();
+            AccountStorage.updateStudentAccount(
+                    context.currentStudent.getEmail(),
+                    firstName,
+                    lastName,
+                    university,
+                    fieldOfStudy
+            );
+            context.currentStudent.setFirstName(firstName);
+            context.currentStudent.setLastName(lastName);
+            context.currentStudent.setUniversity(university);
+            context.currentStudent.setFieldOfStudy(fieldOfStudy);
             context.loadStudentProfile();
             if (dashboard != null) {
                 dashboard.updateHeader();
@@ -611,6 +627,7 @@ public final class StudentProfileController {
                     "Your student profile has been saved successfully."
             );
         } catch (IOException exception) {
+            LOGGER.log(Level.SEVERE, "Failed to save student profile", exception);
             showError("Your profile could not be saved. Please try again.");
         }
     }

@@ -230,4 +230,8 @@ public class Internship {
     public void setLanguages(String languages) {
         this.languages = languages == null ? "" : languages;
     }
+
+    public void setOrganizationName(String organizationName) {
+        this.organizationName = organizationName;
+    }
 }
