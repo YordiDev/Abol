@@ -50,10 +50,6 @@ import javafx.stage.Stage;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Main controller for the ABOL Admin Dashboard.
- * Provides platform overview metrics and moderation for users, internships, applications, and reviews.
- */
 public class AdminDashboardController extends BaseDashboardController {
 
     private static final String DEFAULT_INITIALS = "AD";
@@ -119,10 +115,6 @@ public class AdminDashboardController extends BaseDashboardController {
         updateSharedHeader(displayName, ROLE_LABEL, DEFAULT_INITIALS);
         showOverview();
     }
-
-    // ========================================
-    // OVERVIEW
-    // ========================================
 
     @FXML
     private void showOverview() {
@@ -190,10 +182,6 @@ public class AdminDashboardController extends BaseDashboardController {
         pageContent.getChildren().addAll(hero, kpiGrid, actionsCard);
         scrollToTop();
     }
-
-    // ========================================
-    // USERS
-    // ========================================
 
     @FXML
     private void showUsers() {
@@ -414,10 +402,6 @@ public class AdminDashboardController extends BaseDashboardController {
 
         return card;
     }
-
-    // ========================================
-    // INTERNSHIPS
-    // ========================================
 
     @FXML
     private void showInternships() {
@@ -650,10 +634,6 @@ public class AdminDashboardController extends BaseDashboardController {
         return card;
     }
 
-    // ========================================
-    // APPLICATIONS
-    // ========================================
-
     @FXML
     private void showApplications() {
         setActiveButton(applicationsButton);
@@ -860,10 +840,6 @@ public class AdminDashboardController extends BaseDashboardController {
         );
         scrollToTop();
     }
-
-    // ========================================
-    // REVIEWS MODERATION
-    // ========================================
 
     @FXML
     private void showReviews() {
@@ -1077,10 +1053,6 @@ public class AdminDashboardController extends BaseDashboardController {
         );
         scrollToTop();
     }
-
-    // ========================================
-    // HELPERS
-    // ========================================
 
     private VBox buildKpiCard(
             String title,

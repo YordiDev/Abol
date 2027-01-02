@@ -40,7 +40,6 @@
                           spacing="18"
                           styleClass="profile-content">
 
-                        <!-- HEADER ROW -->
                         <HBox alignment="CENTER_LEFT" spacing="16">
                             <VBox spacing="4" HBox.hgrow="ALWAYS">
                                 <Label fx:id="heading"
@@ -65,7 +64,6 @@
                             </Button>
                         </HBox>
 
-                        <!-- SUMMARY BANNER (matches StudentProfileController) -->
                         <HBox alignment="CENTER_LEFT"
                               spacing="16"
                               styleClass="profile-summary-banner">
@@ -83,7 +81,6 @@
                             </VBox>
                         </HBox>
 
-                        <!-- ERROR MESSAGE -->
                         <Label fx:id="errorLabel"
                                managed="false"
                                maxWidth="Infinity"
@@ -91,7 +88,6 @@
                                visible="false"
                                wrapText="true"/>
 
-                        <!-- 1. PROFILE DETAILS -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="profileDetailsTitle"
@@ -158,7 +154,6 @@
                             </VBox>
                         </VBox>
 
-                        <!-- 2. SKILLS AND LANGUAGES -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="skillsSectionTitle"
@@ -197,7 +192,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- 3. EDUCATION AND BACKGROUND -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="educationSectionTitle"
@@ -258,7 +252,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- 4. EXPERIENCE AND PROJECTS -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="experienceSectionTitle"
@@ -282,7 +275,6 @@
                             </VBox>
                         </VBox>
 
-                        <!-- 5. PRIVATE INFORMATION -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="privateInfoSectionTitle"
@@ -331,7 +323,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- 6. AVAILABILITY -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="availabilitySectionTitle"
@@ -370,7 +361,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- 6B. INTERNSHIP PREFERENCES -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="preferencesSectionTitle"
@@ -440,7 +430,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- 7. PORTFOLIO AND SOCIAL LINKS -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="portfolioSectionTitle"
@@ -479,7 +468,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- ACTIONS -->
                         <HBox alignment="CENTER_RIGHT"
                               spacing="12"
                               styleClass="profile-actions">

@@ -7,11 +7,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
-/**
- * Template Method pattern base controller shared by the student, organization, and admin dashboards.
- * Defines the shared header, sidebar active state, font setup, notifications, and logout flow
- * while subclasses supply role-specific navigation buttons, user email, and optional profile action.
- */
 public abstract class BaseDashboardController {
 
     private static final String ACTIVE_STYLE = "sidebar-button-active";
@@ -30,33 +25,18 @@ public abstract class BaseDashboardController {
 
     protected Stage primaryStage;
 
-    /**
-     * Returns all navigation sidebar buttons whose active highlight should be managed.
-     */
     protected abstract Button[] getNavigationButtons();
 
-    /**
-     * Returns the signed-in user's email address for loading notifications.
-     */
     protected abstract String getCurrentUserEmail();
 
-    /**
-     * Returns the default notification message for this dashboard role.
-     */
     protected String getEmptyNotificationMessage() {
         return "You do not have any new notifications.";
     }
 
-    /**
-     * Returns an optional action to run when the top-right user profile area is clicked.
-     */
     protected Runnable getProfileAction() {
         return null;
     }
 
-    /**
-     * Updates the shared top header with display name, role subtitle, and initials.
-     */
     protected void updateSharedHeader(
             String displayName,
             String roleLabel,
@@ -74,9 +54,6 @@ public abstract class BaseDashboardController {
         }
     }
 
-    /**
-     * Recomputes and updates the unread notification badge on the shared header bell.
-     */
     public void refreshNotificationBadge() {
         if (headerController == null) {
             return;
@@ -86,9 +63,6 @@ public abstract class BaseDashboardController {
         headerController.setUnreadCount(unreadCount);
     }
 
-    /**
-     * Applies consistent Poppins fonts to the provided sidebar buttons and sidebar labels.
-     */
     protected void applySidebarFonts(Button... buttons) {
         if (sidebarSectionTitle != null) {
             sidebarSectionTitle.setFont(AppFonts.badgeText());
@@ -109,9 +83,6 @@ public abstract class BaseDashboardController {
         }
     }
 
-    /**
-     * Highlights the active sidebar button using CSS classes.
-     */
     protected void setActiveButton(Button activeButton) {
         Button[] buttons = getNavigationButtons();
         if (buttons != null) {

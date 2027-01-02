@@ -15,9 +15,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-/**
- * Controller for choosing between student and organization registration.
- */
 public class SignupChoiceController {
 
     private static final PseudoClass PRESSED = PseudoClass.getPseudoClass("pressed");

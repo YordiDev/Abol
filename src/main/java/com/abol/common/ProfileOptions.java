@@ -4,10 +4,6 @@ import java.util.List;
 
 import javafx.scene.control.ComboBox;
 
-/**
- * Canonical dropdown option lists shared across signup, profile setup,
- * and dashboard profile pages so every form offers identical choices.
- */
 public final class ProfileOptions {
 
     public static final List<String> UNIVERSITIES = List.of(
@@ -132,9 +128,6 @@ public final class ProfileOptions {
     private ProfileOptions() {
     }
 
-    /**
-     * Maps known legacy casing/label variants to their canonical option value.
-     */
     public static String normalizeOption(List<String> options, String rawValue) {
         String clean = TextUtils.safe(rawValue);
         if (clean.isEmpty()) {
@@ -154,9 +147,6 @@ public final class ProfileOptions {
         return clean;
     }
 
-    /**
-     * Populates a fixed-choice ComboBox with canonical options and applies standard styling.
-     */
     public static void configureFixedCombo(
             ComboBox<String> comboBox,
             List<String> options,
@@ -181,9 +171,6 @@ public final class ProfileOptions {
         ComboBoxUtils.applyStandardStyle(comboBox, 13);
     }
 
-    /**
-     * Populates a searchable editable ComboBox with canonical options and applies standard styling.
-     */
     public static void configureSearchableCombo(
             ComboBox<String> comboBox,
             List<String> options,

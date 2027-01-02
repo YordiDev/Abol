@@ -34,11 +34,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Organization Profile page: view and edit organization information saved in OrganizationProfileStorage.
- * Shares identical options, controls, layout, and validation rules with OrganizationProfileSetupController
- * and StudentProfileController.
- */
 public final class OrganizationProfileController {
 
     private OrganizationDashboardContext context;
@@ -75,16 +70,6 @@ public final class OrganizationProfileController {
 
     private Label errorLabel;
 
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationProfileController() {
-    }
-
-    OrganizationProfileController(OrganizationDashboardContext context) {
-        this(context, null);
-    }
-
     OrganizationProfileController(
             OrganizationDashboardContext context,
             OrganizationDashboardController dashboard
@@ -113,7 +98,6 @@ public final class OrganizationProfileController {
         String headline = TextUtils.safe(profile.getProperty("headline", ""));
         String industry = TextUtils.safe(profile.getProperty("industry", ""));
 
-        // Header row
         Label heading = DashboardViews.heading("Organization Profile");
         Label subtitle = DashboardViews.bodyText(
                 "Manage how your organization appears to students across the ABOL platform."
@@ -154,7 +138,6 @@ public final class OrganizationProfileController {
         );
         headerRow.setAlignment(Pos.CENTER_LEFT);
 
-        // Banner summary
         Label avatar = new Label(TextUtils.extractInitials(orgName, "OR"));
         avatar.setFont(AppFonts.poppinsBold(18));
         avatar.getStyleClass().add("profile-summary-avatar");
@@ -183,7 +166,6 @@ public final class OrganizationProfileController {
         errorLabel.setManaged(false);
         errorLabel.setWrapText(true);
 
-        // Build form fields
         orgNameField = createField(orgName, "Enter your organization name", true);
         headlineField = createField(headline, "Short tagline or mission", true);
         emailField = createField(context.organization.getEmail(), "Email", false);
@@ -260,7 +242,6 @@ public final class OrganizationProfileController {
         benefitsField = createField(profile.getProperty("benefits", ""), "e.g., Mentorship, Certificate", true);
         languagesField = createField(profile.getProperty("languages", ""), "e.g., Amharic, English", true);
 
-        // Section 1: About Organization
         VBox aboutSection = buildSection(
                 "About Organization",
                 "Core identity and description shown on your internship listings.",
@@ -274,7 +255,6 @@ public final class OrganizationProfileController {
                 labeled("Description *", descriptionArea)
         );
 
-        // Section 2: Contact Details
         VBox contactSection = buildSection(
                 "Contact & Online Presence",
                 "How applicants and administrators can reach your team.",
@@ -289,7 +269,6 @@ public final class OrganizationProfileController {
                 )
         );
 
-        // Section 3: Internship Preferences
         VBox internshipSection = buildSection(
                 "Internship Program Preferences",
                 "Default preferences used when matching students to your organization.",
@@ -331,7 +310,7 @@ public final class OrganizationProfileController {
                 );
             }
         } catch (IOException ignored) {
-            // Ignore review load errors
+
         }
         context.scrollToTop();
     }

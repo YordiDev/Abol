@@ -12,9 +12,6 @@ import java.util.List;
 import java.util.Properties;
 import java.util.UUID;
 
-/**
- * Flat-file .properties storage for in-app notifications.
- */
 public final class NotificationStorage {
 
     private static final String FILE_PATH = "data/notifications/notifications.properties";
@@ -28,9 +25,6 @@ public final class NotificationStorage {
         return UUID.randomUUID().toString();
     }
 
-    /**
-     * Convenience helper that creates and persists a notification without disrupting caller flows on I/O failure.
-     */
     public static void create(String recipientEmail, String category, String title, String message) {
         if (recipientEmail == null || recipientEmail.isBlank()) {
             return;
@@ -47,7 +41,7 @@ public final class NotificationStorage {
             );
             saveNotification(notification);
         } catch (IOException ignored) {
-            // Notification delivery should not block primary user actions.
+
         }
     }
 

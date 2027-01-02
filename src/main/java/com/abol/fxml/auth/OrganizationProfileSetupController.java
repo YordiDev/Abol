@@ -28,10 +28,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.stage.Stage;
 
-/**
- * Controller for the organization profile setup screen.
- * Mirrors the card layout, options, and validation rules of OrganizationProfileController.
- */
 public class OrganizationProfileSetupController {
 
     private static final int DESCRIPTION_LIMIT = 1000;
@@ -560,7 +556,7 @@ public class OrganizationProfileSetupController {
             try {
                 SceneNavigator.LoadedView view = SceneNavigator.load(SceneNavigator.ORGANIZATION_DASHBOARD_FXML);
                 OrganizationDashboardController controller = view.getController();
-                controller.setApplication(primaryStage, currentOrganization, loginRoot);
+                controller.setApplication(primaryStage, currentOrganization);
                 SceneNavigator.setRoot(primaryStage, view.getRoot(), "ABOL - Organization Dashboard");
             } catch (IOException exception) {
                 showError("Your profile was saved, but the dashboard could not be opened.");

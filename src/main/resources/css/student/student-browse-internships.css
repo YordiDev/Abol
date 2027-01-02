@@ -1,73 +1,10 @@
 /* ========================================
    ABOL - STUDENT BROWSE INTERNSHIPS PAGE
-   Replaces all inline Java CSS from StudentBrowseInternshipsController.
 ======================================== */
 
 /* ========================================
    6. BROWSE, CARD, FILTER & ICON STYLES
 ======================================== */
-
-.internship-search-box {
-    -fx-background-color: -fx-control-bg;
-    -fx-background-radius: 10px;
-    -fx-border-color: -fx-control-border;
-    -fx-border-radius: 10px;
-    -fx-border-width: 1px;
-    -fx-padding: 0 12px;
-    -fx-min-height: 40px;
-    -fx-pref-height: 40px;
-    -fx-spacing: 10px;
-    -fx-alignment: CENTER_LEFT;
-}
-
-.internship-search-box:hover {
-    -fx-border-color: -fx-control-border-hover;
-}
-
-.internship-search-box:focused-within {
-    -fx-border-color: -fx-control-border-focus;
-}
-
-.internship-search-box .text-field,
-.internship-search-box .text-field:hover,
-.internship-search-box .text-field:focused {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-insets: 0;
-    -fx-min-height: 0;
-    -fx-padding: 9px 0;
-    -fx-text-fill: -fx-color-1;
-    -fx-prompt-text-fill: -fx-control-prompt;
-}
-
-.internship-search-icon {
-    -fx-icon-color: -fx-color-4;
-}
-
-.internship-filter-btn {
-    -fx-background-color: -fx-control-bg;
-    -fx-text-fill: -fx-color-3;
-    -fx-border-color: -fx-control-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-padding: 8px 16px;
-    -fx-min-height: 40px;
-    -fx-pref-height: 40px;
-    -fx-cursor: hand;
-}
-
-.internship-filter-btn:hover {
-    -fx-background-color: -fx-color-6;
-    -fx-border-color: -fx-color-2;
-    -fx-text-fill: -fx-color-1;
-}
-
-.internship-filter-icon,
-.internship-filter-btn .ikonli-font-icon {
-    -fx-icon-color: #1E293B;
-}
 
 .internship-info-icon {
     -fx-icon-color: #0F172A;
@@ -103,10 +40,6 @@
 
 .internship-details-arrow-icon {
     -fx-icon-color: #2563EB;
-}
-
-.internship-popup-close-icon {
-    -fx-icon-color: #64748B;
 }
 
 .internship-pagination-button {
@@ -195,58 +128,6 @@
 
 .browse-page-label {
     -fx-text-fill: #334155;
-}
-
-.browse-sort-cell {
-    -fx-text-fill: #0F172A;
-}
-
-.browse-tab {
-    -fx-background-color: transparent;
-    -fx-text-fill: -fx-color-4;
-    -fx-background-radius: 10px;
-    -fx-border-color: transparent;
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-padding: 8px 16px;
-    -fx-min-height: 36px;
-    -fx-cursor: hand;
-}
-
-.browse-tab:hover {
-    -fx-background-color: -fx-control-bg-hover;
-    -fx-text-fill: -fx-color-1;
-}
-
-.browse-tab-active {
-    -fx-background-color: -fx-color-6;
-    -fx-text-fill: -fx-color-2;
-    -fx-background-radius: 10px;
-    -fx-border-color: -fx-color-5;
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-padding: 8px 16px;
-    -fx-min-height: 36px;
-    -fx-cursor: hand;
-}
-
-.browse-icon-close-btn {
-    -fx-background-color: transparent;
-    -fx-padding: 4 8 4 8;
-    -fx-cursor: hand;
-}
-
-.browse-filter-panel {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #E8EDF4;
-    -fx-border-width: 1px;
-    -fx-border-radius: 12px;
-    -fx-background-radius: 12px;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.16), 22, 0.12, 0, 8);
-}
-
-.browse-filter-label {
-    -fx-text-fill: #1E293B;
 }
 
 .browse-card {

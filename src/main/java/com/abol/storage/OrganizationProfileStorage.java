@@ -7,10 +7,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Properties;
 
-/**
- * Persistence class for organization profile records backed by data/profiles/organizations.properties.
- * Delegates common indexed .properties operations to PropertiesStorageUtils.
- */
 public class OrganizationProfileStorage {
 
     private static final File FILE = new File("data/profiles/organizations.properties");

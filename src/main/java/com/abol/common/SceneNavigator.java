@@ -10,12 +10,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * helps load fxml files and navigate between application screens.
- */
 public final class SceneNavigator {
 
-    // stores the paths of all fxml screens
     public static final String LOGIN_FXML = "/fxml/auth/login.fxml";
     public static final String SIGNUP_CHOICE_FXML = "/fxml/auth/signup-choice.fxml";
     public static final String STUDENT_SIGNUP_FXML = "/fxml/auth/student-signup.fxml";
@@ -26,22 +22,15 @@ public final class SceneNavigator {
     public static final String ORGANIZATION_DASHBOARD_FXML = "/fxml/organization/organization-dashboard.fxml";
     public static final String ADMIN_DASHBOARD_FXML = "/fxml/admin/admin-dashboard.fxml";
 
-    // stores the paths of common css files
     public static final String COMMON_CSS = "/css/common.css";
-    public static final String DASHBOARD_COMMON_CSS = "/css/dashboard-common.css";
 
-
-    // prevents the creation of scene navigator objects
     private SceneNavigator() {
     }
 
-
-    // creates an fxml loader for the requested screen
     public static FXMLLoader createLoader(String fxmlPath) {
 
         URL resource = SceneNavigator.class.getResource(fxmlPath);
 
-        // checks if the requested fxml file exists
         if (resource == null) {
             throw new IllegalStateException("FXML file not found: " + fxmlPath);
         }
@@ -49,8 +38,6 @@ public final class SceneNavigator {
         return new FXMLLoader(resource);
     }
 
-
-    // loads an fxml screen and gets its root and controller
     public static LoadedView load(String fxmlPath) throws IOException {
 
         FXMLLoader loader = createLoader(fxmlPath);
@@ -60,18 +47,14 @@ public final class SceneNavigator {
         return new LoadedView(root, loader);
     }
 
-
-    // changes the currently displayed screen
     public static void setRoot(Stage stage, Parent root, String title) {
 
-        // creates a new scene if the stage does not have one
         if (stage.getScene() == null) {
             stage.setScene(new Scene(root));
         } else {
             stage.getScene().setRoot(root);
         }
 
-        // updates the window title
         if (title != null && !title.isBlank()) {
             stage.setTitle(title);
         }
@@ -79,8 +62,6 @@ public final class SceneNavigator {
         stage.show();
     }
 
-
-    // adds css files to a scene without adding duplicates
     public static void addStylesheets(Scene scene, String... cssPaths) {
 
         for (String cssPath : cssPaths) {
@@ -97,8 +78,6 @@ public final class SceneNavigator {
         }
     }
 
-
-    // loads and displays the login screen
     public static void navigateToLogin(Stage stage) {
 
         try {
@@ -107,14 +86,12 @@ public final class SceneNavigator {
 
             LoginController controller = view.getController();
 
-            // connects the login controller to the application
             controller.setApplication(stage, view.getRoot());
 
             setRoot(stage, view.getRoot(), "ABOL - Login");
 
         } catch (IOException exception) {
 
-            // displays an error if the login screen cannot be loaded
             AlertUtils.showError(
                     "Navigation Error",
                     "Unable To Load Login",
@@ -123,8 +100,6 @@ public final class SceneNavigator {
         }
     }
 
-
-    // stores the loaded screen and its fxml loader
     public static final class LoadedView {
 
         private final Parent root;
@@ -135,12 +110,10 @@ public final class SceneNavigator {
             this.loader = loader;
         }
 
-        // returns the root layout of the screen
         public Parent getRoot() {
             return root;
         }
 
-        // returns the controller of the screen
         public <T> T getController() {
             return loader.getController();
         }

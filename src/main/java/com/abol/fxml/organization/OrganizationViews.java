@@ -9,9 +9,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
-/**
- * Organization dashboard UI helper facade delegating shared primitives to DashboardViews and TextUtils.
- */
 final class OrganizationViews extends DashboardViews {
 
     private static final String DEFAULT_INITIALS = "OR";

@@ -12,9 +12,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.util.StringConverter;
 
-/**
- * Shared ComboBox styling, filtering, value reading, and comma-separated list formatting helpers.
- */
 public final class ComboBoxUtils {
 
     private static final Color PLACEHOLDER_COLOR = Color.web("#94A3B8");
@@ -23,9 +20,6 @@ public final class ComboBoxUtils {
     private ComboBoxUtils() {
     }
 
-    /**
-     * Reads the selected or typed value from a ComboBox safely.
-     */
     public static String getText(ComboBox<String> comboBox) {
         if (comboBox == null) {
             return "";
@@ -39,9 +33,6 @@ public final class ComboBoxUtils {
         return TextUtils.safe(comboBox.getValue());
     }
 
-    /**
-     * Sets a ComboBox value and updates its editor text if editable.
-     */
     public static void setValue(ComboBox<String> comboBox, String value) {
         if (comboBox == null) {
             return;
@@ -60,9 +51,6 @@ public final class ComboBoxUtils {
         }
     }
 
-    /**
-     * Enables live search filtering on an editable ComboBox while preserving custom typed values.
-     */
     public static void enableFiltering(ComboBox<String> comboBox) {
         if (comboBox == null) {
             return;
@@ -134,9 +122,6 @@ public final class ComboBoxUtils {
         comboBox.setOnHidden(event -> filteredItems.setPredicate(item -> true));
     }
 
-    /**
-     * Applies consistent Poppins fonts and prompt-text styling to a ComboBox without inline CSS.
-     */
     public static void applyStandardStyle(ComboBox<String> comboBox, double fontSize) {
         if (comboBox == null) {
             return;
@@ -151,9 +136,6 @@ public final class ComboBoxUtils {
         comboBox.setCellFactory(listView -> createDropdownCell(fontSize));
     }
 
-    /**
-     * Applies consistent Poppins fonts to any typed ComboBox without inline CSS.
-     */
     public static <T> void applyComboFont(ComboBox<T> comboBox, double fontSize) {
         if (comboBox == null) {
             return;
@@ -188,9 +170,6 @@ public final class ComboBoxUtils {
         });
     }
 
-    /**
-     * Normalizes comma-, semicolon-, or newline-separated values into clean ", " separated text.
-     */
     public static String formatCommaSeparated(String raw) {
         List<String> items = TextUtils.splitCommaValues(raw);
         return String.join(", ", items);

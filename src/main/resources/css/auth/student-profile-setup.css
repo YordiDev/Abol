@@ -1,15 +1,9 @@
 /* ============================================
    ABOL - STUDENT PROFILE SETUP
-   Shared card, banner, input, button, and
-   scrollbar styles come from common.css.
 ============================================ */
 
 .student-profile-setup-page {
     -fx-background-color: #F8FAFC;
-}
-
-.profile-header {
-    -fx-padding: 0 0 12px 0;
 }
 
 .profile-scroll {

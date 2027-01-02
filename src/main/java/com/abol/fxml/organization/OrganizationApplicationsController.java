@@ -33,10 +33,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/**
- * Applications list and details page for organizations.
- * Supports status updates (with automatic student notifications) and direct messaging.
- */
 public final class OrganizationApplicationsController {
 
     private static final String ALL_STATUSES = "All Statuses";
@@ -52,16 +48,6 @@ public final class OrganizationApplicationsController {
     private String selectedInternshipFilter = ALL_INTERNSHIPS;
     private String selectedSort = "Newest First";
     private int currentPage = 1;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationApplicationsController() {
-    }
-
-    OrganizationApplicationsController(OrganizationDashboardContext context) {
-        this(context, null);
-    }
 
     OrganizationApplicationsController(
             OrganizationDashboardContext context,

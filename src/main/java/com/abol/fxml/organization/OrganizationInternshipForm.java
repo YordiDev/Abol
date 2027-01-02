@@ -18,16 +18,10 @@ import javafx.scene.layout.VBox;
 
 import static com.abol.fxml.organization.OrganizationViews.*;
 
-// Form controls and input rules shared by the create page and the edit dialog.
 final class OrganizationInternshipForm {
 
     private OrganizationInternshipForm() {
     }
-
-
-    // ========================================
-    // NORMALIZE COMMA-SEPARATED VALUES
-    // ========================================
 
     static String normalizeCommaSeparated(String value) {
 
@@ -53,19 +47,9 @@ final class OrganizationInternshipForm {
         return String.join(", ", cleanedValues);
     }
 
-
-    // ========================================
-    // GET COMBO BOX VALUE
-    // ========================================
-
     static String getComboValue(ComboBox<String> comboBox) {
         return ComboBoxUtils.getText(comboBox);
     }
-
-
-    // ========================================
-    // SHOW FORM VALIDATION ERROR
-    // ========================================
 
     static void showFormError(String message) {
         AlertUtils.showWarning(
@@ -74,11 +58,6 @@ final class OrganizationInternshipForm {
                 message
         );
     }
-
-
-    // ========================================
-    // CREATE INTERNSHIP FORM SECTION
-    // ========================================
 
     static VBox createInternshipFormSection(String title) {
 
@@ -96,11 +75,6 @@ final class OrganizationInternshipForm {
         return section;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP FORM GRID
-    // ========================================
-
     static GridPane createInternshipFormGrid() {
 
         GridPane grid = new GridPane();
@@ -117,11 +91,6 @@ final class OrganizationInternshipForm {
         return grid;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP TEXT FIELD
-    // ========================================
-
     static TextField createInternshipTextField(String prompt) {
 
         TextField field = new TextField();
@@ -135,11 +104,6 @@ final class OrganizationInternshipForm {
 
         return field;
     }
-
-
-    // ========================================
-    // CREATE INTERNSHIP TEXT AREA
-    // ========================================
 
     static TextArea createInternshipTextArea(String prompt) {
 
@@ -159,11 +123,6 @@ final class OrganizationInternshipForm {
         return area;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP COMBO BOX
-    // ========================================
-
     static ComboBox<String> createInternshipCombo(
             String prompt,
             String... options
@@ -177,11 +136,6 @@ final class OrganizationInternshipForm {
         ComboBoxUtils.applyStandardStyle(comboBox, 13);
         return comboBox;
     }
-
-
-    // ========================================
-    // ADD INTERNSHIP FORM FIELD
-    // ========================================
 
     static void addInternshipFormField(
             GridPane grid,
@@ -200,11 +154,6 @@ final class OrganizationInternshipForm {
                 1
         );
     }
-
-
-    // ========================================
-    // ADD INTERNSHIP FORM FIELD WITH SPAN
-    // ========================================
 
     static void addInternshipFormField(
             GridPane grid,
@@ -248,4 +197,3 @@ final class OrganizationInternshipForm {
         );
     }
 }
-

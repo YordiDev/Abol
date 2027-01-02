@@ -16,9 +16,6 @@
     -fx-spacing: 8px;
 }
 
-.organization-welcome-actions {
-    -fx-alignment: CENTER_LEFT;
-}
 
 
 /* ========================================
@@ -54,8 +51,6 @@
     -fx-border-color: -fx-color-2;
 }
 
-
-/* Shared stat icon container and color tokens live in dashboard-common.css. */
 
 .organization-stat-icon {
     -fx-icon-size: 19px;
@@ -297,20 +292,6 @@
 
 
 /* ========================================
-   8. RECENT APPLICATIONS TABLE
-======================================== */
-
-/* Unified table rules live in dashboard-common.css section 5. */
-
-
-/* ========================================
-   9. APPLICATION STATUS INDICATORS
-======================================== */
-
-/* Unified application status dot and text rules live in dashboard-common.css section 5. */
-
-
-/* ========================================
    10. RECOMMENDED STUDENT DIVIDER LINES
 ======================================== */
 
@@ -346,100 +327,6 @@
     -fx-padding: 0;
 }
 
-
-/* ========================================
-   2. SEARCH AND FILTER CONTAINER
-======================================== */
-
-.internship-search-box {
-    -fx-background-color: -fx-control-bg;
-    -fx-background-radius: 10px;
-    -fx-border-color: -fx-control-border;
-    -fx-border-radius: 10px;
-    -fx-border-width: 1px;
-    -fx-padding: 0 12px;
-    -fx-min-height: 40px;
-    -fx-pref-height: 40px;
-    -fx-spacing: 10px;
-    -fx-alignment: CENTER_LEFT;
-}
-
-.internship-search-box:hover {
-    -fx-border-color: -fx-control-border-hover;
-}
-
-.internship-search-box:focused-within {
-    -fx-border-color: -fx-control-border-focus;
-}
-
-.internship-search-box .text-field,
-.internship-search-box .text-field:hover,
-.internship-search-box .text-field:focused {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-background-insets: 0;
-    -fx-border-insets: 0;
-    -fx-min-height: 0;
-    -fx-padding: 9px 0;
-    -fx-text-fill: -fx-color-1;
-    -fx-prompt-text-fill: -fx-control-prompt;
-}
-
-.internship-filter-button {
-    -fx-background-color: -fx-control-bg;
-    -fx-background-radius: 10px;
-    -fx-border-color: -fx-control-border;
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-cursor: hand;
-    -fx-min-width: 40px;
-    -fx-min-height: 40px;
-    -fx-pref-width: 40px;
-    -fx-pref-height: 40px;
-}
-
-.internship-filter-button:hover {
-    -fx-background-color: -fx-color-6;
-    -fx-border-color: -fx-color-2;
-}
-
-.internship-filter-button .ikonli-font-icon {
-    -fx-icon-color: -fx-color-3;
-    -fx-icon-size: 14px;
-}
-
-
-/* ========================================
-   3. STATUS TABS
-======================================== */
-
-.internship-status-tabs {
-    -fx-spacing: 8;
-    -fx-alignment: CENTER_LEFT;
-}
-
-.internship-status-tab {
-    -fx-background-color: transparent;
-    -fx-text-fill: -fx-color-4;
-    -fx-padding: 8px 16px;
-    -fx-min-height: 36px;
-    -fx-background-radius: 10px;
-    -fx-border-radius: 10px;
-    -fx-border-color: transparent;
-    -fx-border-width: 1px;
-    -fx-cursor: hand;
-}
-
-.internship-status-tab:hover {
-    -fx-background-color: -fx-control-bg-hover;
-    -fx-text-fill: -fx-color-1;
-}
-
-.internship-status-tab-active {
-    -fx-background-color: -fx-color-6;
-    -fx-border-color: -fx-color-5;
-    -fx-text-fill: -fx-color-2;
-}
 
 
 /* ========================================
@@ -537,50 +424,6 @@
 }
 
 
-/* Edit */
-
-.internship-action-edit:hover {
-    -fx-background-color: #E8F0FF;
-}
-
-.internship-action-edit:hover .ikonli-font-icon {
-    -fx-icon-color: #2563EB;
-}
-
-
-/* View */
-
-.internship-action-view:hover {
-    -fx-background-color: #E0F2FE;
-}
-
-.internship-action-view:hover .ikonli-font-icon {
-    -fx-icon-color: #0284C7;
-}
-
-
-/* Close */
-
-.internship-action-close:hover {
-    -fx-background-color: #FFF4E5;
-}
-
-.internship-action-close:hover .ikonli-font-icon {
-    -fx-icon-color: #D97706;
-}
-
-
-/* Delete */
-
-.internship-action-delete:hover {
-    -fx-background-color: #FEE2E2;
-}
-
-.internship-action-delete:hover .ikonli-font-icon {
-    -fx-icon-color: #DC2626;
-}
-
-
 /* Disabled Action */
 
 .internship-action-button:disabled {
@@ -618,17 +461,3 @@
 }
 
 
-/* ========================================
-   9. EMPTY STATE
-======================================== */
-
-.internship-empty-state {
-    -fx-background-color: white;
-    -fx-background-radius: 12px;
-    -fx-border-color: #E8EDF4;
-    -fx-border-radius: 12px;
-    -fx-border-width: 1px;
-    -fx-padding: 35px;
-    -fx-alignment: CENTER;
-    -fx-spacing: 10px;
-}

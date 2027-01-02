@@ -22,9 +22,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-/**
- * Controller for the organization registration screen.
- */
 public class OrganizationSignupController {
 
     private static final String PASSWORD_ICON_CLASS = "password-toggle-icon";

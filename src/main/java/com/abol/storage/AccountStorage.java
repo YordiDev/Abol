@@ -1,13 +1,9 @@
 package com.abol.storage;
 
-
 import com.abol.model.Account;
 import com.abol.model.Admin;
 import com.abol.model.Organization;
 import com.abol.model.Student;
-// ========================================
-// 1. IMPORTS
-// ========================================
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -17,13 +13,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Properties;
 
-// ========================================
-// 2. ACCOUNT STORAGE
-// ========================================
-
 public class AccountStorage {
 
-    // Account File Locations.
     private static final File STUDENT_FILE =
             new File("data/accounts/students.properties");
 
@@ -32,10 +23,6 @@ public class AccountStorage {
 
     private static final File ADMIN_FILE =
             new File("data/accounts/admins.properties");
-
-    // ========================================
-    // 3. SAVE A NEW ACCOUNT
-    // ========================================
 
     public static void saveAccount(Account account) throws IOException {
 
@@ -47,7 +34,6 @@ public class AccountStorage {
 
         Properties properties = loadProperties(file);
 
-        // Prevent Duplicate Email Addresses.
         if (emailExistsInProperties(properties, account.getEmail())) {
             throw new IOException("This email is already registered.");
         }
@@ -93,10 +79,6 @@ public class AccountStorage {
         saveProperties(file, properties);
     }
 
-    // ========================================
-    // 4. GET ALL ACCOUNTS
-    // ========================================
-
     public static ArrayList<Account> getAllAccounts() throws IOException {
 
         ArrayList<Account> accounts = new ArrayList<>();
@@ -107,10 +89,6 @@ public class AccountStorage {
 
         return accounts;
     }
-
-    // ========================================
-    // 5. READ ACCOUNTS FROM A FILE
-    // ========================================
 
     private static ArrayList<Account> readAccounts(File file) throws IOException {
 
@@ -136,10 +114,6 @@ public class AccountStorage {
         return accounts;
     }
 
-    // ========================================
-    // 6. AUTHENTICATE AN ACCOUNT
-    // ========================================
-
     public static Account authenticate(String email, String password)
             throws IOException {
 
@@ -155,10 +129,6 @@ public class AccountStorage {
         return null;
     }
 
-    // ========================================
-    // 7. CHECK WHETHER AN EMAIL EXISTS
-    // ========================================
-
     public static boolean emailExists(String email) throws IOException {
 
         for (Account account : getAllAccounts()) {
@@ -170,10 +140,6 @@ public class AccountStorage {
 
         return false;
     }
-
-    // ========================================
-    // 8. CHECK EMAIL IN A PROPERTIES FILE
-    // ========================================
 
     private static boolean emailExistsInProperties(
             Properties properties, String email) {
@@ -196,10 +162,6 @@ public class AccountStorage {
         return false;
     }
 
-    // ========================================
-    // 9. GET THE CORRECT ACCOUNT FILE
-    // ========================================
-
     private static File getAccountFile(String role) {
 
         return switch (role) {
@@ -210,10 +172,6 @@ public class AccountStorage {
             default -> null;
         };
     }
-
-    // ========================================
-    // 10. LOAD A PROPERTIES FILE
-    // ========================================
 
     private static Properties loadProperties(File file) throws IOException {
 
@@ -229,10 +187,6 @@ public class AccountStorage {
         return properties;
     }
 
-    // ========================================
-    // 11. SAVE A PROPERTIES FILE
-    // ========================================
-
     private static void saveProperties(File file, Properties properties)
             throws IOException {
 
@@ -246,10 +200,6 @@ public class AccountStorage {
             properties.store(output, "ABOL Account Information");
         }
     }
-
-    // ========================================
-    // 12. UPDATE ACCOUNT PASSWORD
-    // ========================================
 
     public static boolean updatePassword(String email, String newPassword)
             throws IOException {
@@ -273,10 +223,6 @@ public class AccountStorage {
         }
         return false;
     }
-
-    // ========================================
-    // 13. DELETE AN ACCOUNT
-    // ========================================
 
     public static boolean deleteAccount(String email) throws IOException {
         if (email == null || email.isBlank()) {
@@ -324,4 +270,3 @@ public class AccountStorage {
         return false;
     }
 }
-

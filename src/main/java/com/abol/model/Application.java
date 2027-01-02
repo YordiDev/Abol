@@ -1,48 +1,19 @@
 package com.abol.model;
 
-// ========================================
-// 1. IMPORTS
-// ========================================
-
-// Java Time
 import java.time.LocalDate;
 
-
-// ========================================
-// 2. APPLICATION CLASS
-// ========================================
-
 public class Application {
-
-    // ========================================
-    // 3. APPLICATION INFORMATION
-    // ========================================
 
     private String applicationId;
     private String internshipId;
     private String studentEmail;
 
-
-    // ========================================
-    // 4. APPLICATION DOCUMENTS
-    // ========================================
-
     private String coverLetter;
     private String cvPath;
-
-
-    // ========================================
-    // 5. APPLICATION STATUS
-    // ========================================
 
     private LocalDate applicationDate;
     private ApplicationStatus status;
     private String feedback;
-
-
-    // ========================================
-    // 6. CONSTRUCTOR
-    // ========================================
 
     public Application(
             String applicationId,
@@ -63,11 +34,6 @@ public class Application {
         this.status = status;
         this.feedback = feedback;
     }
-
-
-    // ========================================
-    // 7. GETTERS
-    // ========================================
 
     public String getApplicationId() {
         return applicationId;
@@ -101,25 +67,7 @@ public class Application {
         return feedback;
     }
 
-
-    // ========================================
-    // 8. SETTERS
-    // ========================================
-
-    public void setCoverLetter(String coverLetter) {
-        this.coverLetter = coverLetter;
-    }
-
-    public void setCvPath(String cvPath) {
-        this.cvPath = cvPath;
-    }
-
     public void setStatus(ApplicationStatus status) {
         this.status = status;
     }
-
-    public void setFeedback(String feedback) {
-        this.feedback = feedback;
-    }
 }
-

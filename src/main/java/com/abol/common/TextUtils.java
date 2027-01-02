@@ -9,9 +9,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/**
- * Shared string, token, initials, and date formatting utility methods.
- */
 public final class TextUtils {
 
     private static final DateTimeFormatter SHORT_DATE_FORMATTER =
@@ -20,24 +17,15 @@ public final class TextUtils {
     private TextUtils() {
     }
 
-    /**
-     * Returns a trimmed non-null string.
-     */
     public static String safe(String value) {
         return value == null ? "" : value.trim();
     }
 
-    /**
-     * Returns the trimmed value when present, or the fallback otherwise.
-     */
     public static String safeOrFallback(String value, String fallback) {
         String trimmed = safe(value);
         return trimmed.isEmpty() ? fallback : trimmed;
     }
 
-    /**
-     * Extracts up to two uppercase initials from a full name or organization name.
-     */
     public static String extractInitials(String name, String fallback) {
         if (name == null || name.isBlank()) {
             return fallback;
@@ -57,16 +45,10 @@ public final class TextUtils {
                 : initials.toString().toUpperCase();
     }
 
-    /**
-     * Formats a LocalDate using the shared "dd MMM yyyy" display format.
-     */
     public static String formatDate(LocalDate date) {
         return date == null ? "-" : date.format(SHORT_DATE_FORMATTER);
     }
 
-    /**
-     * Splits a comma-, semicolon-, or newline-separated string into trimmed, non-empty values.
-     */
     public static List<String> splitCommaValues(String raw) {
         List<String> values = new ArrayList<>();
         if (raw == null || raw.isBlank()) {
@@ -81,9 +63,6 @@ public final class TextUtils {
         return values;
     }
 
-    /**
-     * Splits text into unique lowercase keywords (minimum 2 characters) for matching.
-     */
     public static Set<String> splitKeywords(String raw) {
         Set<String> tokens = new LinkedHashSet<>();
         if (raw == null || raw.isBlank()) {
@@ -98,9 +77,6 @@ public final class TextUtils {
         return tokens;
     }
 
-    /**
-     * Returns true if the collection contains a value matching target ignoring case.
-     */
     public static boolean containsIgnoreCase(Collection<String> values, String target) {
         if (values == null || target == null || target.isBlank()) {
             return false;

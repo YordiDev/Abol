@@ -7,10 +7,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Properties;
 
-/**
- * Persistence class for student profile records backed by data/profiles/students.properties.
- * Delegates common indexed .properties operations to PropertiesStorageUtils.
- */
 public class StudentProfileStorage {
 
     private static final File FILE = new File("data/profiles/students.properties");

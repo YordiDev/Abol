@@ -13,10 +13,6 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
-/**
- * Shared filtering, searching, sorting, and option-building utilities for internships.
- * Replaces duplicated filter classes and sort switches across Student and Organization pages.
- */
 public final class InternshipFilterUtils {
 
     private static final String ALL = "ALL";
@@ -24,9 +20,6 @@ public final class InternshipFilterUtils {
     private InternshipFilterUtils() {
     }
 
-    /**
-     * Returns true when an internship matches the given free-text search query.
-     */
     public static boolean matchesSearch(Internship internship, String query) {
         String needle = TextUtils.safe(query).toLowerCase(Locale.ROOT);
         if (needle.isEmpty()) {
@@ -48,9 +41,6 @@ public final class InternshipFilterUtils {
         return combined.contains(needle);
     }
 
-    /**
-     * Returns true when an internship status matches the selected status tab ("ALL" matches everything).
-     */
     public static boolean matchesStatus(Internship internship, String status) {
         if (isAll(status)) {
             return true;
@@ -58,9 +48,6 @@ public final class InternshipFilterUtils {
         return TextUtils.safe(internship.getStatus()).equalsIgnoreCase(status.trim());
     }
 
-    /**
-     * Returns true when an internship matches the working arrangement filter.
-     */
     public static boolean matchesArrangement(Internship internship, String arrangement) {
         if (isAll(arrangement)) {
             return true;
@@ -68,9 +55,6 @@ public final class InternshipFilterUtils {
         return TextUtils.safe(internship.getWorkingArrangement()).equalsIgnoreCase(arrangement.trim());
     }
 
-    /**
-     * Returns true when an internship matches the selected category or preferred field.
-     */
     public static boolean matchesPreferredField(Internship internship, String field) {
         if (isAll(field)) {
             return true;
@@ -80,9 +64,6 @@ public final class InternshipFilterUtils {
                 || TextUtils.safe(internship.getPreferredFields()).toLowerCase(Locale.ROOT).contains(needle);
     }
 
-    /**
-     * Returns true when an internship matches the selected location.
-     */
     public static boolean matchesLocation(Internship internship, String location) {
         if (isAll(location)) {
             return true;
@@ -92,9 +73,6 @@ public final class InternshipFilterUtils {
                 .contains(location.trim().toLowerCase(Locale.ROOT));
     }
 
-    /**
-     * Returns true when an internship matches the selected duration.
-     */
     public static boolean matchesDuration(Internship internship, String duration) {
         if (isAll(duration)) {
             return true;
@@ -102,17 +80,10 @@ public final class InternshipFilterUtils {
         return TextUtils.safe(internship.getDuration()).equalsIgnoreCase(duration.trim());
     }
 
-    /**
-     * Returns true when an internship has at least minPositions available.
-     */
     public static boolean matchesMinPositions(Internship internship, int minPositions) {
         return internship.getAvailablePositions() >= Math.max(0, minPositions);
     }
 
-    /**
-     * Returns true when the internship's compensation (falling back to organization profile)
-     * matches the selected filter.
-     */
     public static boolean matchesCompensation(
             Internship internship,
             String compensation,
@@ -133,9 +104,6 @@ public final class InternshipFilterUtils {
         return orgComp.contains(compensation.trim().toLowerCase(Locale.ROOT));
     }
 
-    /**
-     * Returns true when an internship matches the selected time commitment (Part-Time / Full-Time / Flexible).
-     */
     public static boolean matchesTimeCommitment(Internship internship, String timeCommitment) {
         if (isAll(timeCommitment)) {
             return true;
@@ -143,9 +111,6 @@ public final class InternshipFilterUtils {
         return TextUtils.safe(internship.getTimeCommitment()).equalsIgnoreCase(timeCommitment.trim());
     }
 
-    /**
-     * Returns true when an internship matches the selected experience level.
-     */
     public static boolean matchesExperienceLevel(Internship internship, String experienceLevel) {
         if (isAll(experienceLevel)) {
             return true;
@@ -153,9 +118,6 @@ public final class InternshipFilterUtils {
         return TextUtils.safe(internship.getExperienceLevel()).equalsIgnoreCase(experienceLevel.trim());
     }
 
-    /**
-     * Returns true when an internship includes the selected language (or has no language restriction).
-     */
     public static boolean matchesLanguage(Internship internship, String language) {
         if (isAll(language)) {
             return true;
@@ -164,9 +126,6 @@ public final class InternshipFilterUtils {
         return TextUtils.safe(internship.getLanguages()).toLowerCase(Locale.ROOT).contains(needle);
     }
 
-    /**
-     * Filters a list of internships using a single simple predicate.
-     */
     public static List<Internship> filter(List<Internship> source, Predicate<Internship> criteria) {
         List<Internship> result = new ArrayList<>();
         if (source == null) {
@@ -180,16 +139,10 @@ public final class InternshipFilterUtils {
         return result;
     }
 
-    /**
-     * Sorts internships by the selected dropdown label.
-     */
     public static List<Internship> sort(List<Internship> source, String sortOption) {
         return sort(source, sortOption, null);
     }
 
-    /**
-     * Sorts internships by the selected dropdown label, optionally supporting "Most Applications".
-     */
     public static List<Internship> sort(
             List<Internship> source,
             String sortOption,
@@ -227,9 +180,6 @@ public final class InternshipFilterUtils {
         return result;
     }
 
-    /**
-     * Extracts unique non-empty dropdown filter options prefixed with "All".
-     */
     public static Set<String> distinctValues(
             List<Internship> items,
             Function<Internship, String> extractor
@@ -248,9 +198,6 @@ public final class InternshipFilterUtils {
         return options;
     }
 
-    /**
-     * Extracts unique comma-separated tokens prefixed with "All".
-     */
     public static Set<String> distinctCommaValues(
             List<Internship> items,
             Function<Internship, String> extractor
@@ -270,9 +217,6 @@ public final class InternshipFilterUtils {
         return options;
     }
 
-    /**
-     * Counts how many student keywords appear in the internship's title, category, fields, or skills.
-     */
     public static int scoreMatch(Internship internship, Set<String> keywords) {
         if (internship == null || keywords == null || keywords.isEmpty()) {
             return 0;
@@ -293,10 +237,6 @@ public final class InternshipFilterUtils {
         return score;
     }
 
-    /**
-     * Scores how well an internship matches a student's skills, field of study, languages,
-     * and internship preferences (location, work mode, compensation, time commitment, experience).
-     */
     public static int scoreStudentMatch(
             Internship internship,
             Set<String> keywords,

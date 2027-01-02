@@ -3,13 +3,9 @@ package com.abol.fxml.components;
 import com.abol.common.AppFonts;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 
-/**
- * Controller for the shared dashboard top header component (dashboard-header.fxml).
- */
 public class DashboardHeaderController {
 
     private static final String CLICKABLE_STYLE = "top-profile-clickable";
@@ -28,9 +24,6 @@ public class DashboardHeaderController {
 
     @FXML
     private Label userInitialsLabel;
-
-    @FXML
-    private Button notificationsButton;
 
     @FXML
     private Label notificationBadge;
@@ -57,21 +50,6 @@ public class DashboardHeaderController {
         }
     }
 
-    /**
-     * Populates the shared header labels and notification button handler.
-     */
-    public void configure(
-            String displayName,
-            String roleText,
-            String initials,
-            Runnable onNotifications
-    ) {
-        configure(displayName, roleText, initials, onNotifications, null);
-    }
-
-    /**
-     * Populates the shared header labels, notification handler, and profile click handler.
-     */
     public void configure(
             String displayName,
             String roleText,
@@ -99,9 +77,6 @@ public class DashboardHeaderController {
         }
     }
 
-    /**
-     * Updates the unread notification badge on the header bell button.
-     */
     public void setUnreadCount(int count) {
         if (notificationBadge == null) {
             return;

@@ -17,9 +17,6 @@ import java.util.List;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Shared state for the organization dashboard: signed-in organization, cached data, and page area.
- */
 public final class OrganizationDashboardContext extends BaseDashboardContext {
 
     Organization organization;

@@ -2,10 +2,6 @@
    ABOL - STUDENT COMMUNITY PAGE
    ======================================== */
 
-.student-community-page {
-    -fx-spacing: 18px;
-}
-
 .community-peer-card {
     -fx-padding: 18px;
     -fx-min-height: 220px;

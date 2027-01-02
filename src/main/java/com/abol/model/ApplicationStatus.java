@@ -1,9 +1,5 @@
 package com.abol.model;
 
-// ========================================
-// 1. APPLICATION STATUS
-// ========================================
-
 public enum ApplicationStatus {
 
     NEW,
@@ -12,4 +8,3 @@ public enum ApplicationStatus {
     ACCEPTED,
     REJECTED
 }
-

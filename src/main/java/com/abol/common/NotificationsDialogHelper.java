@@ -24,9 +24,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared modal notifications center used by both the student and organization dashboards.
- */
 public final class NotificationsDialogHelper {
 
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
@@ -35,9 +32,6 @@ public final class NotificationsDialogHelper {
     private NotificationsDialogHelper() {
     }
 
-    /**
-     * Opens the notifications dialog for the given user email and invokes onChange when read/deleted.
-     */
     public static void show(String userEmail, String emptyMessage, Runnable onChange) {
         Dialog<Void> dialog = new Dialog<>();
         dialog.setResizable(true);

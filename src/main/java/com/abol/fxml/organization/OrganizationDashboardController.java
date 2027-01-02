@@ -7,16 +7,11 @@ import com.abol.model.ApplicationStatus;
 import com.abol.model.Organization;
 
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-/**
- * Main shell controller for the Organization Dashboard.
- * Inherits shared header, sidebar active state, notifications, and logout behavior.
- */
 public class OrganizationDashboardController extends BaseDashboardController {
 
     private static final String DEFAULT_INITIALS = "OR";
@@ -99,7 +94,7 @@ public class OrganizationDashboardController extends BaseDashboardController {
         return "You currently have no new notifications.";
     }
 
-    public void setApplication(Stage stage, Organization organization, Parent loginRoot) {
+    public void setApplication(Stage stage, Organization organization) {
         this.primaryStage = stage;
         context.organization = organization;
 

@@ -14,9 +14,6 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
 
-/**
- * Flat-file .properties storage for direct messages between students and organizations.
- */
 public final class MessageStorage {
 
     private static final String FILE_PATH = "data/messages/messages.properties";
@@ -117,9 +114,6 @@ public final class MessageStorage {
         return result;
     }
 
-    /**
-     * Returns unique conversation partner emails mapped to their display names, most recent first.
-     */
     public static Map<String, String> getConversationPartners(String userEmail) throws IOException {
         Map<String, String> partners = new LinkedHashMap<>();
         if (userEmail == null || userEmail.isBlank()) {

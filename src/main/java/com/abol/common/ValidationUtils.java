@@ -6,9 +6,6 @@ import java.util.regex.Pattern;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 
-/**
- * Shared validation rules and input filters used across auth, profile, and internship forms.
- */
 public final class ValidationUtils {
 
     private static final Pattern EMAIL_PATTERN =
@@ -58,9 +55,6 @@ public final class ValidationUtils {
         return year != null && YEAR_PATTERN.matcher(year.trim()).matches();
     }
 
-    /**
-     * Returns an error message when the password fails strength rules, or null when valid.
-     */
     public static String validatePasswordStrength(String password) {
         if (password == null || password.length() < MIN_PASSWORD_LENGTH) {
             return "Password must be at least " + MIN_PASSWORD_LENGTH + " characters long.";
@@ -77,9 +71,6 @@ public final class ValidationUtils {
         return null;
     }
 
-    /**
-     * Restricts a TextField to accept digits only.
-     */
     public static void applyDigitsOnlyFilter(TextField field) {
         if (field == null) {
             return;
@@ -89,9 +80,6 @@ public final class ValidationUtils {
         field.setTextFormatter(new TextFormatter<>(filter));
     }
 
-    /**
-     * Validates an optional four-digit year. Returns null when blank or valid.
-     */
     public static String validateOptionalYear(String year, String fieldLabel) {
         String clean = year == null ? "" : year.trim();
         if (clean.isEmpty()) {
@@ -103,9 +91,6 @@ public final class ValidationUtils {
         return null;
     }
 
-    /**
-     * Validates an optional phone number. Returns null when blank or valid.
-     */
     public static String validateOptionalPhone(String phone) {
         String clean = phone == null ? "" : phone.trim();
         if (clean.isEmpty()) {
@@ -117,9 +102,6 @@ public final class ValidationUtils {
         return null;
     }
 
-    /**
-     * Validates an optional website or profile URL. Returns null when blank or valid.
-     */
     public static String validateOptionalWebsite(String url, String fieldLabel) {
         String clean = url == null ? "" : url.trim();
         if (clean.isEmpty()) {
@@ -131,9 +113,6 @@ public final class ValidationUtils {
         return null;
     }
 
-    /**
-     * Validates optional weekly hours between 1 and 168. Returns null when blank or valid.
-     */
     public static String validateHoursPerWeek(String hoursText) {
         String clean = hoursText == null ? "" : hoursText.trim();
         if (clean.isEmpty()) {
@@ -150,9 +129,6 @@ public final class ValidationUtils {
         }
     }
 
-    /**
-     * Validates optional internship positions count (> 0). Returns null when blank or valid.
-     */
     public static String validatePositions(String positionsText) {
         String clean = positionsText == null ? "" : positionsText.trim();
         if (clean.isEmpty()) {

@@ -21,10 +21,6 @@ import javafx.stage.Window;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared helper for displaying styled JavaFX alert and confirmation dialogs.
- * All dialog styling is applied through CSS classes defined in common.css.
- */
 public final class AlertUtils {
 
     private static final String COMMON_CSS = "/css/common.css";
@@ -40,37 +36,22 @@ public final class AlertUtils {
     private AlertUtils() {
     }
 
-    /**
-     * Displays an informational alert dialog.
-     */
     public static void showInfo(String title, String header, String message) {
         showAlert(Alert.AlertType.INFORMATION, title, header, message);
     }
 
-    /**
-     * Displays a warning alert dialog.
-     */
     public static void showWarning(String title, String header, String message) {
         showAlert(Alert.AlertType.WARNING, title, header, message);
     }
 
-    /**
-     * Displays an error alert dialog.
-     */
     public static void showError(String title, String header, String message) {
         showAlert(Alert.AlertType.ERROR, title, header, message);
     }
 
-    /**
-     * Displays a simple message alert without a separate header.
-     */
     public static void showMessage(Alert.AlertType type, String title, String message) {
         showAlert(type, title, title, message);
     }
 
-    /**
-     * Displays an alert dialog with a configurable type, header, and content.
-     */
     public static void showAlert(
             Alert.AlertType type,
             String title,
@@ -81,9 +62,6 @@ public final class AlertUtils {
         alert.showAndWait();
     }
 
-    /**
-     * Displays a confirmation dialog and returns true if the user clicked OK.
-     */
     public static boolean confirm(String title, String header, String message) {
         Alert alert = createStyledAlert(Alert.AlertType.CONFIRMATION, title, header, message);
         DialogPane pane = alert.getDialogPane();
@@ -112,9 +90,6 @@ public final class AlertUtils {
         return response.isPresent() && response.get() == ButtonType.OK;
     }
 
-    /**
-     * Applies the shared ABOL dialog stylesheet, semantic header tint, and icon badge to any Alert.
-     */
     public static Alert createStyledAlert(
             Alert.AlertType type,
             String title,
@@ -167,9 +142,6 @@ public final class AlertUtils {
         return alert;
     }
 
-    /**
-     * Attaches the shared CSS dialog styling without inline CSS and prevents content cropping.
-     */
     public static void styleDialogPane(DialogPane dialogPane) {
         if (dialogPane == null) {
             return;
@@ -205,9 +177,6 @@ public final class AlertUtils {
         Platform.runLater(() -> applyDialogFonts(dialogPane));
     }
 
-    /**
-     * Attaches the shared CSS dialog styling and a rounded header icon badge.
-     */
     public static void styleDialogPane(DialogPane dialogPane, FontAwesomeSolid iconType) {
         styleDialogPane(dialogPane);
         if (dialogPane == null || iconType == null) {
@@ -254,9 +223,6 @@ public final class AlertUtils {
         return scrollPane;
     }
 
-    /**
-     * Clamps a preferred ScrollPane viewport height so dialogs never overflow smaller screens.
-     */
     public static double computeMaxViewportHeight(double desiredHeight) {
         Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
         double maxViewport = Math.max(220, visualBounds.getHeight() * 0.62);

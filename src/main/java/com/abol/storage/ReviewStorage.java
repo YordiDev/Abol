@@ -22,9 +22,6 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
 
-/**
- * Flat-file .properties storage for bidirectional reviews, replies, and work-history review eligibility.
- */
 public final class ReviewStorage {
 
     private static final String FILE_PATH = "data/reviews/reviews.properties";
@@ -34,9 +31,6 @@ public final class ReviewStorage {
     private ReviewStorage() {
     }
 
-    /**
-     * Represents a student or organization with whom the current user has an accepted internship history.
-     */
     public static final class WorkedPartner {
         private final String email;
         private final String name;
@@ -228,29 +222,6 @@ public final class ReviewStorage {
         return (double) total / reviews.size();
     }
 
-    public static boolean hasStudentReviewed(String studentEmail, String organizationEmail, String internshipId) {
-        if (studentEmail == null || organizationEmail == null) {
-            return false;
-        }
-        try {
-            for (Review review : loadReviewsWrittenByStudent(studentEmail)) {
-                boolean sameOrg = review.getOrganizationEmail().equalsIgnoreCase(organizationEmail.trim());
-                boolean sameInternship = internshipId == null || internshipId.isBlank()
-                        ? review.getInternshipId().isBlank()
-                        : review.getInternshipId().equals(internshipId);
-                if (sameOrg && sameInternship) {
-                    return true;
-                }
-            }
-        } catch (IOException ignored) {
-            return false;
-        }
-        return false;
-    }
-
-    /**
-     * Loads organizations with which the given student has at least one ACCEPTED internship application.
-     */
     public static List<WorkedPartner> loadWorkedOrganizationsForStudent(String studentEmail) {
         String cleanStudent = TextUtils.safe(studentEmail);
         if (cleanStudent.isEmpty()) {
@@ -300,9 +271,6 @@ public final class ReviewStorage {
         }
     }
 
-    /**
-     * Loads students who have at least one ACCEPTED application with the given organization.
-     */
     public static List<WorkedPartner> loadWorkedStudentsForOrganization(String organizationEmail) {
         String cleanOrg = TextUtils.safe(organizationEmail);
         if (cleanOrg.isEmpty()) {
@@ -384,7 +352,7 @@ public final class ReviewStorage {
                 return profileName;
             }
         } catch (IOException ignored) {
-            // Fall back to email below.
+
         }
         return orgEmail;
     }
@@ -397,7 +365,7 @@ public final class ReviewStorage {
                 return profileName;
             }
         } catch (IOException ignored) {
-            // Fall back to account name.
+
         }
         if (studentAccount != null) {
             String fullName = (TextUtils.safe(studentAccount.getFirstName())

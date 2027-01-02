@@ -47,10 +47,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Student Community page: find fellow student peers using search, filters, sorting,
- * and pagination, view contact/profile details, and send direct messages.
- */
 public final class StudentCommunityController {
 
     private static final String ALL = "All";
@@ -69,16 +65,6 @@ public final class StudentCommunityController {
     private int currentPage = 1;
 
     private final Map<String, Properties> profileCache = new HashMap<>();
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentCommunityController() {
-    }
-
-    StudentCommunityController(StudentDashboardContext context) {
-        this(context, null);
-    }
 
     StudentCommunityController(
             StudentDashboardContext context,
@@ -498,7 +484,7 @@ public final class StudentCommunityController {
                     "Reviews & Ratings"
             ));
         } catch (IOException ignored) {
-            // Ignore review loading errors
+
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -531,7 +517,6 @@ public final class StudentCommunityController {
         return TextUtils.safeOrFallback(profileName, currentStudentEmail());
     }
 
-
     private List<PeerProfile> loadPeers() {
         String myEmail = context != null && context.currentStudent != null
                 ? TextUtils.safe(context.currentStudent.getEmail())
@@ -545,7 +530,7 @@ public final class StudentCommunityController {
                 }
             }
         } catch (IOException ignored) {
-            // Return whatever was loaded.
+
         }
         return peers;
     }

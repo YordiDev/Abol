@@ -28,15 +28,12 @@
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <!-- LEFT SLIDESHOW PANEL -->
-    <StackPane fx:id="leftPanel"
-               minWidth="400"
+    <StackPane minWidth="400"
                prefWidth="600"
                styleClass="left-panel"
                HBox.hgrow="ALWAYS">
         <StackPane fx:id="contentContainer">
-            <StackPane fx:id="backgroundLayer"
-                       maxWidth="Infinity"
+            <StackPane maxWidth="Infinity"
                        maxHeight="Infinity">
                 <StackPane fx:id="slide0"
                            styleClass="slide-bg, slide-bg-0"
@@ -54,8 +51,7 @@
                        maxWidth="Infinity"
                        maxHeight="Infinity"/>
 
-            <VBox fx:id="slideText"
-                  alignment="BOTTOM_LEFT"
+            <VBox alignment="BOTTOM_LEFT"
                   spacing="15"
                   maxWidth="Infinity"
                   maxHeight="Infinity"
@@ -73,7 +69,6 @@
         </StackPane>
     </StackPane>
 
-    <!-- RIGHT SIGNUP PANEL -->
     <BorderPane minWidth="420"
                 prefWidth="500"
                 styleClass="student-signup-right-panel">
@@ -82,7 +77,6 @@
             <Insets top="12" right="24" bottom="12" left="24"/>
         </padding>
 
-        <!-- BACK LINK -->
         <top>
             <HBox alignment="CENTER_LEFT">
                 <Button fx:id="backButton"
@@ -102,7 +96,6 @@
             </HBox>
         </top>
 
-        <!-- SIGNUP FORM -->
         <center>
             <ScrollPane fitToWidth="true"
                         hbarPolicy="NEVER"
@@ -111,8 +104,7 @@
                         pannable="true">
                 <content>
                     <StackPane alignment="TOP_CENTER">
-                        <VBox fx:id="form"
-                              alignment="CENTER"
+                        <VBox alignment="CENTER"
                               spacing="14"
                               maxWidth="380"
                               styleClass="student-signup-form">
@@ -120,7 +112,6 @@
                                 <Insets top="12" right="10" bottom="16" left="4"/>
                             </padding>
 
-                            <!-- LOGO -->
                             <HBox alignment="CENTER"
                                   spacing="8"
                                   styleClass="common-logo">
@@ -136,7 +127,6 @@
                                        styleClass="common-logo-text"/>
                             </HBox>
 
-                            <!-- HEADING -->
                             <VBox alignment="CENTER" spacing="6">
                                 <Label fx:id="heading"
                                        text="Create Student Account"
@@ -152,10 +142,8 @@
                                        styleClass="common-text"/>
                             </VBox>
 
-                            <!-- PERSONAL INFORMATION -->
                             <VBox spacing="12" maxWidth="Infinity">
 
-                                <!-- FIRST & LAST NAME -->
                                 <HBox spacing="12" maxWidth="Infinity">
                                     <VBox spacing="5" HBox.hgrow="ALWAYS">
                                         <Label fx:id="firstNameLabel"
@@ -175,7 +163,6 @@
                                     </VBox>
                                 </HBox>
 
-                                <!-- EMAIL -->
                                 <VBox spacing="5">
                                     <Label fx:id="emailLabel"
                                            text="Email Address *"
@@ -185,7 +172,6 @@
                                                styleClass="common-input"/>
                                 </VBox>
 
-                                <!-- UNIVERSITY -->
                                 <VBox spacing="5">
                                     <Label fx:id="universityLabel"
                                            text="University *"
@@ -197,7 +183,6 @@
                                               styleClass="common-combo"/>
                                 </VBox>
 
-                                <!-- FIELD OF STUDY -->
                                 <VBox spacing="5">
                                     <Label fx:id="fieldOfStudyLabel"
                                            text="Field of Study *"
@@ -209,7 +194,6 @@
                                               styleClass="common-combo"/>
                                 </VBox>
 
-                                <!-- PASSWORD -->
                                 <VBox spacing="5">
                                     <Label fx:id="passwordLabel"
                                            text="Password *"
@@ -223,8 +207,7 @@
                                                    visible="false"
                                                    managed="false"
                                                    styleClass="common-input"/>
-                                        <Button fx:id="passwordToggle"
-                                                onAction="#togglePasswordVisibility"
+                                        <Button onAction="#togglePasswordVisibility"
                                                 StackPane.alignment="CENTER_RIGHT"
                                                 styleClass="password-toggle">
                                             <StackPane.margin>
@@ -240,7 +223,6 @@
                                     </StackPane>
                                 </VBox>
 
-                                <!-- CONFIRM PASSWORD -->
                                 <VBox spacing="5">
                                     <Label fx:id="confirmPasswordLabel"
                                            text="Confirm Password *"
@@ -254,8 +236,7 @@
                                                    visible="false"
                                                    managed="false"
                                                    styleClass="common-input"/>
-                                        <Button fx:id="confirmPasswordToggle"
-                                                onAction="#toggleConfirmPasswordVisibility"
+                                        <Button onAction="#toggleConfirmPasswordVisibility"
                                                 StackPane.alignment="CENTER_RIGHT"
                                                 styleClass="password-toggle">
                                             <StackPane.margin>
@@ -272,7 +253,6 @@
                                 </VBox>
                             </VBox>
 
-                            <!-- TERMS AND CONDITIONS -->
                             <CheckBox fx:id="termsCheckBox"
                                       text="I agree to the Terms and Conditions."
                                       wrapText="true"
@@ -280,7 +260,6 @@
                                       alignment="CENTER_LEFT"
                                       styleClass="common-checkbox"/>
 
-                            <!-- ERROR MESSAGE -->
                             <Label fx:id="errorLabel"
                                    wrapText="true"
                                    maxWidth="Infinity"
@@ -288,7 +267,6 @@
                                    managed="false"
                                    styleClass="error-message"/>
 
-                            <!-- CREATE ACCOUNT BUTTON -->
                             <Button fx:id="createAccountButton"
                                     text="Create Account"
                                     onAction="#createAccount"
@@ -300,7 +278,6 @@
             </ScrollPane>
         </center>
 
-        <!-- LOGIN SECTION -->
         <bottom>
             <HBox alignment="CENTER" spacing="4">
                 <padding>

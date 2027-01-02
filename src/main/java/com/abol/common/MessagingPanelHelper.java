@@ -37,10 +37,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared split-pane messaging workspace reused by both student and organization dashboards.
- * Shows active conversations and incoming pending requests; chat unlocks once a request is accepted.
- */
 public final class MessagingPanelHelper {
 
     private static final DateTimeFormatter TIME_FORMAT =
@@ -49,9 +45,6 @@ public final class MessagingPanelHelper {
     private MessagingPanelHelper() {
     }
 
-    /**
-     * Represents a selectable contact for message requests and accepted new-message composition.
-     */
     public static final class Contact {
         private final String email;
         private final String displayName;
@@ -77,10 +70,6 @@ public final class MessagingPanelHelper {
             return displayName;
         }
 
-        public String getSubtitle() {
-            return subtitle;
-        }
-
         public String getRole() {
             return role;
         }
@@ -93,32 +82,6 @@ public final class MessagingPanelHelper {
         }
     }
 
-    public static void render(
-            BaseDashboardContext context,
-            String pageTitle,
-            String pageSubtitle,
-            String currentUserEmail,
-            String currentUserName,
-            List<Contact> directoryContacts,
-            String initialPartnerEmail,
-            Runnable onUnreadChanged
-    ) {
-        render(
-                context,
-                pageTitle,
-                pageSubtitle,
-                currentUserEmail,
-                currentUserName,
-                "",
-                directoryContacts,
-                initialPartnerEmail,
-                onUnreadChanged
-        );
-    }
-
-    /**
-     * Renders the complete messaging page inside the provided dashboard context.
-     */
     public static void render(
             BaseDashboardContext context,
             String pageTitle,
@@ -144,7 +107,6 @@ public final class MessagingPanelHelper {
         HBox headerRow = new HBox(16, titleGroup, DashboardViews.createSpacer(), newMessageButton);
         headerRow.setAlignment(Pos.CENTER_LEFT);
 
-        // Left pane: search + conversation history list (no unmessaged contacts)
         TextField searchField = new TextField();
         searchField.setPromptText("Search conversations...");
         searchField.setFont(AppFonts.inputText());
@@ -159,7 +121,6 @@ public final class MessagingPanelHelper {
         VBox sidebar = new VBox(10, searchField, conversationScroll);
         sidebar.getStyleClass().addAll("content-card", "conversation-sidebar");
 
-        // Right pane: active conversation header, messages, composer
         Label activeNameLabel = new Label("No Conversation Selected");
         activeNameLabel.setFont(AppFonts.cardTitle());
         activeNameLabel.getStyleClass().add("section-heading");
@@ -311,12 +272,12 @@ public final class MessagingPanelHelper {
             try {
                 historyPartners.putAll(MessageStorage.getConversationPartners(currentUserEmail));
             } catch (IOException ignored) {
-                // Leave history empty if storage cannot be read.
+
             }
             try {
                 pendingIncoming.addAll(MessageRequestStorage.getPendingIncoming(currentUserEmail));
             } catch (IOException ignored) {
-                // Leave incoming requests empty if storage cannot be read.
+
             }
 
             if (historyPartners.isEmpty() && pendingIncoming.isEmpty()) {
@@ -486,7 +447,6 @@ public final class MessagingPanelHelper {
             }
         });
 
-        // Pick first existing history partner or pending incoming request if none explicitly requested
         if (activeEmail[0].isBlank()) {
             try {
                 Map<String, String> existing = MessageStorage.getConversationPartners(currentUserEmail);
@@ -507,7 +467,7 @@ public final class MessagingPanelHelper {
                     }
                 }
             } catch (IOException ignored) {
-                // Leave unselected when history cannot be read.
+
             }
         }
 
@@ -612,7 +572,7 @@ public final class MessagingPanelHelper {
                 }
             }
         } catch (IOException ignored) {
-            // Return accepted matches already collected.
+
         }
         return new ArrayList<>(accepted.values());
     }

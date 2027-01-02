@@ -28,9 +28,6 @@ import javafx.stage.Stage;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Controller for the student registration screen.
- */
 public class StudentSignupController {
 
     private static final String[] HEADINGS = {
@@ -51,13 +48,7 @@ public class StudentSignupController {
     private SlideshowHelper slideshowHelper;
 
     @FXML
-    private StackPane leftPanel;
-
-    @FXML
     private StackPane contentContainer;
-
-    @FXML
-    private StackPane backgroundLayer;
 
     @FXML
     private StackPane slide0;
@@ -142,12 +133,6 @@ public class StudentSignupController {
 
     @FXML
     private TextField visibleConfirmPasswordField;
-
-    @FXML
-    private Button passwordToggle;
-
-    @FXML
-    private Button confirmPasswordToggle;
 
     @FXML
     private FontIcon passwordIcon;

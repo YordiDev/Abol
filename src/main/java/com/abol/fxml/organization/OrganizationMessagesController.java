@@ -11,23 +11,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Organization Messages page backed by the shared split-pane MessagingPanelHelper.
- */
 public final class OrganizationMessagesController {
 
     private OrganizationDashboardContext context;
     private OrganizationDashboardController dashboard;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationMessagesController() {
-    }
-
-    OrganizationMessagesController(OrganizationDashboardContext context) {
-        this(context, null);
-    }
 
     OrganizationMessagesController(
             OrganizationDashboardContext context,

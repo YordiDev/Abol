@@ -2,10 +2,6 @@ package com.abol.model;
 
 import java.time.LocalDate;
 
-/**
- * Domain model representing a bidirectional review between a student and an organization
- * based on an accepted internship collaboration.
- */
 public class Review {
 
     public static final String ROLE_STUDENT = "STUDENT";
@@ -24,37 +20,6 @@ public class Review {
     private final LocalDate createdDate;
     private String organizationReply;
     private final String reviewerRole;
-
-    public Review(
-            String reviewId,
-            String internshipId,
-            String internshipTitle,
-            String organizationEmail,
-            String organizationName,
-            String studentEmail,
-            String studentName,
-            int rating,
-            String title,
-            String comment,
-            LocalDate createdDate,
-            String organizationReply
-    ) {
-        this(
-                reviewId,
-                internshipId,
-                internshipTitle,
-                organizationEmail,
-                organizationName,
-                studentEmail,
-                studentName,
-                rating,
-                title,
-                comment,
-                createdDate,
-                organizationReply,
-                ROLE_STUDENT
-        );
-    }
 
     public Review(
             String reviewId,
@@ -175,19 +140,11 @@ public class Review {
         return !isFromOrganization();
     }
 
-    public String getAuthorEmail() {
-        return isFromOrganization() ? organizationEmail : studentEmail;
-    }
-
     public String getAuthorName() {
         return isFromOrganization() ? organizationName : studentName;
     }
 
     public String getRecipientEmail() {
         return isFromOrganization() ? studentEmail : organizationEmail;
-    }
-
-    public String getRecipientName() {
-        return isFromOrganization() ? studentName : organizationName;
     }
 }

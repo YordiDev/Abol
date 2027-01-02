@@ -1,6 +1,5 @@
 package com.abol.storage;
 
-
 import com.abol.common.PropertiesStorageUtils;
 import com.abol.model.Internship;
 
@@ -11,31 +10,15 @@ import java.util.List;
 import java.util.Properties;
 import java.util.UUID;
 
-
-// ========================================
-// 2. INTERNSHIP STORAGE
-// ========================================
-
 public class InternshipStorage {
 
-    // Storage File
 private static final String FILE_PATH =
         "data/internships/internships.properties";
-
-
-    // ========================================
-    // 3. GENERATE INTERNSHIP ID
-    // ========================================
 
     public static String generateInternshipId() {
 
         return UUID.randomUUID().toString();
     }
-
-
-    // ========================================
-    // 4. LOAD PROPERTIES
-    // ========================================
 
     private static Properties loadProperties() throws IOException {
         return PropertiesStorageUtils.load(new File(FILE_PATH));
@@ -49,11 +32,6 @@ private static final String FILE_PATH =
         );
     }
 
-
-    // ========================================
-    // 6. SAVE INTERNSHIP
-    // ========================================
-
     public static void saveInternship(Internship internship)
             throws IOException {
 
@@ -65,7 +43,6 @@ private static final String FILE_PATH =
 
         int recordNumber = -1;
 
-        // Check Whether The Internship Already Exists
         for (int i = 1; i <= count; i++) {
 
             String existingId = properties.getProperty(
@@ -78,7 +55,6 @@ private static final String FILE_PATH =
             }
         }
 
-        // Create A New Record If It Does Not Exist
         if (recordNumber == -1) {
             recordNumber = ++count;
             properties.setProperty("internship.count", String.valueOf(count));
@@ -114,11 +90,6 @@ private static final String FILE_PATH =
 
         saveProperties(properties);
     }
-
-
-    // ========================================
-    // 7. LOAD ALL INTERNSHIPS
-    // ========================================
 
     public static List<Internship> loadInternships()
             throws IOException {
@@ -171,11 +142,6 @@ private static final String FILE_PATH =
         return internships;
     }
 
-
-    // ========================================
-    // 8. LOAD INTERNSHIP BY ID
-    // ========================================
-
     public static Internship loadInternship(String internshipId)
             throws IOException {
 
@@ -188,11 +154,6 @@ private static final String FILE_PATH =
 
         return null;
     }
-
-
-    // ========================================
-    // 9. LOAD ORGANIZATION INTERNSHIPS
-    // ========================================
 
     public static List<Internship> loadInternshipsByOrganization(
             String organizationEmail) throws IOException {
@@ -210,11 +171,6 @@ private static final String FILE_PATH =
 
         return result;
     }
-
-
-    // ========================================
-    // 10. DELETE INTERNSHIP
-    // ========================================
 
     public static void deleteInternship(String internshipId)
             throws IOException {
@@ -256,7 +212,6 @@ private static final String FILE_PATH =
             properties.remove(key);
         }
 
-        // Move Later Records Into The Empty Position
         for (int i = recordNumber + 1; i <= count; i++) {
 
             String oldPrefix = "internship." + i + ".";
@@ -287,6 +242,4 @@ private static final String FILE_PATH =
         saveProperties(properties);
     }
 
-
 }
-

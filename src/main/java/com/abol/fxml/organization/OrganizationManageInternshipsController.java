@@ -48,7 +48,6 @@ import org.kordamp.ikonli.javafx.FontIcon;
 import static com.abol.fxml.organization.OrganizationViews.*;
 import static com.abol.fxml.organization.OrganizationInternshipForm.*;
 
-// Manage Internships page: list, filters, pagination, edit, view, close, delete.
 public final class OrganizationManageInternshipsController {
 
     private static final String ALL = "All";
@@ -68,12 +67,6 @@ public final class OrganizationManageInternshipsController {
     private Label internshipCountLabel;
     private VBox internshipCardsContainer;
 
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationManageInternshipsController() {
-    }
-
     OrganizationManageInternshipsController(
             OrganizationDashboardContext context,
             OrganizationDashboardController dashboard
@@ -81,11 +74,6 @@ public final class OrganizationManageInternshipsController {
         this.context = context;
         this.dashboard = dashboard;
     }
-
-
-    // ========================================
-    // MANAGE INTERNSHIPS PAGE
-    // ========================================
 
     void show() {
         internshipStatusFilter = ALL;
@@ -230,11 +218,6 @@ public final class OrganizationManageInternshipsController {
         context.scrollToTop();
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP STATISTICS
-    // ========================================
-
     private GridPane createInternshipStatistics() {
 
         GridPane grid = new GridPane();
@@ -313,11 +296,6 @@ public final class OrganizationManageInternshipsController {
         return grid;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP STATISTIC CARD
-    // ========================================
-
     private VBox createInternshipStatistic(
             String title,
             String number,
@@ -380,7 +358,6 @@ public final class OrganizationManageInternshipsController {
         return card;
     }
 
-
     private List<Internship> getFilteredInternships() {
         List<Internship> filtered = InternshipFilterUtils.filter(
                 context.internships,
@@ -424,11 +401,6 @@ public final class OrganizationManageInternshipsController {
         return count + (count == 1 ? " internship found" : " internships found");
     }
 
-
-    // ========================================
-    // COUNT INTERNSHIP APPLICATIONS
-    // ========================================
-
     private int getInternshipApplicationCount(
             String internshipId
     ) {
@@ -446,11 +418,6 @@ public final class OrganizationManageInternshipsController {
 
         return count;
     }
-
-
-    // ========================================
-    // UPDATE INTERNSHIP CARDS
-    // ========================================
 
     private void updateInternshipCards() {
         if (internshipCardsContainer == null) {
@@ -494,11 +461,6 @@ public final class OrganizationManageInternshipsController {
         );
     }
 
-
-    // ========================================
-    // CREATE MANAGED INTERNSHIP CARD
-    // ========================================
-
     private VBox createManagedInternshipCard(
             Internship internship
     ) {
@@ -508,8 +470,6 @@ public final class OrganizationManageInternshipsController {
         card.getStyleClass().add(
                 "managed-internship-card"
         );
-
-        // Card Heading
 
         Label title = createLabel(
                 internship.getTitle(),
@@ -558,8 +518,6 @@ public final class OrganizationManageInternshipsController {
 
         heading.setAlignment(Pos.CENTER_LEFT);
 
-        // Internship Information
-
         HBox information = new HBox(12);
 
         information.getStyleClass().add(
@@ -593,8 +551,6 @@ public final class OrganizationManageInternshipsController {
                 )
         );
 
-        // Footer
-
         int applicationCount =
                 getInternshipApplicationCount(
                         internship.getInternshipId()
@@ -606,8 +562,6 @@ public final class OrganizationManageInternshipsController {
                 12,
                 true
         );
-
-        // Action Buttons
 
         Button editButton = createInternshipActionButton(
                 FontAwesomeSolid.EDIT,
@@ -684,11 +638,6 @@ public final class OrganizationManageInternshipsController {
         return card;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP INFORMATION ITEM
-    // ========================================
-
     private VBox createInternshipInfoItem(
             FontAwesomeSolid iconCode,
             String title,
@@ -746,11 +695,6 @@ public final class OrganizationManageInternshipsController {
         return item;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP ACTION BUTTON
-    // ========================================
-
     private Button createInternshipActionButton(
             FontAwesomeSolid iconCode,
             String tooltip,
@@ -780,11 +724,6 @@ public final class OrganizationManageInternshipsController {
         return button;
     }
 
-
-    // ========================================
-    // FORMAT INTERNSHIP DATE
-    // ========================================
-
     private String formatInternshipDate(LocalDate date) {
 
         if (date == null) {
@@ -795,14 +734,6 @@ public final class OrganizationManageInternshipsController {
                 DateTimeFormatter.ofPattern("dd MMM yyyy")
         );
     }
-
-
-
-
-
-    // ========================================
-    // EDIT INTERNSHIP
-    // ========================================
 
     private void showEditInternship(Internship internship) {
 
@@ -821,8 +752,6 @@ public final class OrganizationManageInternshipsController {
                 saveButtonType,
                 ButtonType.CANCEL
         );
-
-        // Basic Information
 
         VBox basicSection = createInternshipFormSection(
                 "Basic Information"
@@ -904,8 +833,6 @@ public final class OrganizationManageInternshipsController {
 
         basicSection.getChildren().add(basicGrid);
 
-        // Requirements
-
         VBox requirementsSection = createInternshipFormSection(
                 "Requirements"
         );
@@ -960,8 +887,6 @@ public final class OrganizationManageInternshipsController {
         );
 
         requirementsSection.getChildren().add(requirementsGrid);
-
-        // Internship Details
 
         VBox detailsSection = createInternshipFormSection(
                 "Internship Details"
@@ -1137,8 +1062,6 @@ public final class OrganizationManageInternshipsController {
 
         detailsSection.getChildren().add(detailsGrid);
 
-        // Dialog Content
-
         VBox formContent = new VBox(
                 16,
                 basicSection,
@@ -1161,8 +1084,6 @@ public final class OrganizationManageInternshipsController {
 
         dialog.getDialogPane().setPrefWidth(780);
         dialog.getDialogPane().setPrefHeight(AlertUtils.computeMaxViewportHeight(640) + 120);
-
-        // Save Button Validation
 
         Button saveButton = (Button) dialog.getDialogPane()
                 .lookupButton(saveButtonType);
@@ -1320,8 +1241,6 @@ public final class OrganizationManageInternshipsController {
                         return;
                     }
 
-                    // Update Internship
-
                     internship.setTitle(title);
                     internship.setCategory(category);
                     internship.setAvailablePositions(positions);
@@ -1374,11 +1293,6 @@ public final class OrganizationManageInternshipsController {
         });
     }
 
-
-    // ========================================
-    // VIEW INTERNSHIP
-    // ========================================
-
     private void showViewInternship(Internship internship) {
         String details =
                 "Category: " + internship.getCategory()
@@ -1415,11 +1329,6 @@ public final class OrganizationManageInternshipsController {
         alert.showAndWait();
     }
 
-
-    // ========================================
-    // CLOSE INTERNSHIP
-    // ========================================
-
     private void closeInternship(Internship internship) {
         boolean confirmed = AlertUtils.confirm(
                 "Close Internship",
@@ -1441,11 +1350,6 @@ public final class OrganizationManageInternshipsController {
         }
     }
 
-
-    // ========================================
-    // DELETE INTERNSHIP
-    // ========================================
-
     private void deleteInternship(Internship internship) {
         boolean confirmed = AlertUtils.confirm(
                 "Delete Internship",
@@ -1466,4 +1370,3 @@ public final class OrganizationManageInternshipsController {
         }
     }
 }
-

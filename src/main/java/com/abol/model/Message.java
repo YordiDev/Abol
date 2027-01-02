@@ -2,9 +2,6 @@ package com.abol.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Domain model representing a direct message between a student and an organization.
- */
 public class Message {
 
     private final String messageId;
@@ -73,9 +70,5 @@ public class Message {
 
     public boolean isRead() {
         return read;
-    }
-
-    public void setRead(boolean read) {
-        this.read = read;
     }
 }

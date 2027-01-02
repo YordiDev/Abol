@@ -10,17 +10,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
-/**
- * Shared flat-file .properties storage utilities used by profile, internship, and application stores.
- */
 public final class PropertiesStorageUtils {
 
     private PropertiesStorageUtils() {
     }
 
-    /**
-     * Loads a .properties file, returning an empty Properties object if it does not exist yet.
-     */
     public static Properties load(File file) throws IOException {
         Properties properties = new Properties();
         if (file == null || !file.exists()) {
@@ -32,9 +26,6 @@ public final class PropertiesStorageUtils {
         return properties;
     }
 
-    /**
-     * Saves a .properties file, creating parent directories if necessary.
-     */
     public static void save(File file, Properties properties, String comment) throws IOException {
         File parent = file.getParentFile();
         if (parent != null && !parent.exists() && !parent.mkdirs()) {
@@ -45,23 +36,14 @@ public final class PropertiesStorageUtils {
         }
     }
 
-    /**
-     * Returns a non-null string value for Properties storage.
-     */
     public static String value(String raw) {
         return raw == null ? "" : raw;
     }
 
-    /**
-     * Converts a LocalDate to its ISO-8601 string or empty string when null.
-     */
     public static String dateValue(LocalDate date) {
         return date == null ? "" : date.toString();
     }
 
-    /**
-     * Parses an ISO-8601 date string safely, returning null when blank or invalid.
-     */
     public static LocalDate parseDate(String raw) {
         if (raw == null || raw.isBlank()) {
             return null;
@@ -73,9 +55,6 @@ public final class PropertiesStorageUtils {
         }
     }
 
-    /**
-     * Checks whether a profile keyed by email exists in the given indexed .properties file.
-     */
     public static boolean profileExists(File file, String email) {
         if (email == null || email.isBlank()) {
             return false;
@@ -88,9 +67,6 @@ public final class PropertiesStorageUtils {
         }
     }
 
-    /**
-     * Loads a single email-keyed profile from an indexed .properties file.
-     */
     public static Properties loadProfile(File file, String email) throws IOException {
         Properties result = new Properties();
         if (email == null || email.isBlank()) {
@@ -110,9 +86,6 @@ public final class PropertiesStorageUtils {
         return result;
     }
 
-    /**
-     * Inserts or updates an email-keyed profile inside an indexed .properties file.
-     */
     public static void saveProfile(
             File file,
             String email,

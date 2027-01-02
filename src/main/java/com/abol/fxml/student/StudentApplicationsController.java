@@ -33,19 +33,9 @@ import javafx.scene.layout.VBox;
 import static com.abol.fxml.student.StudentViews.bodyText;
 import static com.abol.fxml.student.StudentViews.heading;
 
-/**
- * Controller for the student My Applications page and its reusable table.
- * All status and placeholder colors are applied via CSS classes in student-applications.css.
- */
 public final class StudentApplicationsController {
 
     private StudentDashboardContext context;
-
-    /**
-     * Public no-arg constructor required for Scene Builder and FXMLLoader.
-     */
-    public StudentApplicationsController() {
-    }
 
     StudentApplicationsController(StudentDashboardContext context) {
         this.context = context;
@@ -179,7 +169,7 @@ public final class StudentApplicationsController {
                 }
             }
         } catch (IOException exception) {
-            // Leave map empty so rows still render safely with fallback labels.
+
         }
         return map;
     }

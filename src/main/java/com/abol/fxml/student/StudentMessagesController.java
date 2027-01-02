@@ -12,24 +12,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Student Messages page backed by the shared split-pane MessagingPanelHelper.
- * Allows students to message both organizations and fellow student peers.
- */
 public final class StudentMessagesController {
 
     private StudentDashboardContext context;
     private StudentDashboardController dashboard;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentMessagesController() {
-    }
-
-    StudentMessagesController(StudentDashboardContext context) {
-        this(context, null);
-    }
 
     StudentMessagesController(
             StudentDashboardContext context,
@@ -94,7 +80,7 @@ public final class StudentMessagesController {
                 }
             }
         } catch (IOException ignored) {
-            // Leave directory empty if accounts cannot be loaded.
+
         }
         List<Contact> combined = new ArrayList<>(organizations.size() + peers.size());
         combined.addAll(organizations);

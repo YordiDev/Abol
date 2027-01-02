@@ -2,9 +2,6 @@ package com.abol.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Domain model representing a user notification for applications, messages, reviews, or status changes.
- */
 public class Notification {
 
     private final String notificationId;
@@ -59,9 +56,5 @@ public class Notification {
 
     public boolean isRead() {
         return read;
-    }
-
-    public void setRead(boolean read) {
-        this.read = read;
     }
 }

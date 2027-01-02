@@ -25,17 +25,10 @@ import javafx.scene.layout.VBox;
 import static com.abol.fxml.organization.OrganizationViews.*;
 import static com.abol.fxml.organization.OrganizationInternshipForm.*;
 
-// Create Internship page and publishing.
 public final class OrganizationCreateInternshipController {
 
     private  OrganizationDashboardContext context;
     private  OrganizationDashboardController dashboard;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationCreateInternshipController() {
-    }
 
     OrganizationCreateInternshipController(
             OrganizationDashboardContext context,
@@ -44,11 +37,6 @@ public final class OrganizationCreateInternshipController {
         this.context = context;
         this.dashboard = dashboard;
     }
-
-
-    // ========================================
-    // CREATE INTERNSHIP PAGE
-    // ========================================
 
     void show() {
 
@@ -74,8 +62,6 @@ public final class OrganizationCreateInternshipController {
                 heading,
                 description
         );
-
-        // Basic Information
 
         VBox basicSection = createInternshipFormSection(
                 "Basic Information"
@@ -148,8 +134,6 @@ public final class OrganizationCreateInternshipController {
 
         basicSection.getChildren().add(basicGrid);
 
-        // Requirements
-
         VBox requirementsSection = createInternshipFormSection(
                 "Requirements"
         );
@@ -194,8 +178,6 @@ public final class OrganizationCreateInternshipController {
         );
 
         requirementsSection.getChildren().add(requirementsGrid);
-
-        // Internship Details
 
         VBox detailsSection = createInternshipFormSection(
                 "Internship Details"
@@ -344,8 +326,6 @@ public final class OrganizationCreateInternshipController {
 
         detailsSection.getChildren().add(detailsGrid);
 
-        // Publish Button
-
         Button publishButton = createButton(
                 "Publish Internship",
                 "primary-button",
@@ -388,11 +368,6 @@ public final class OrganizationCreateInternshipController {
 
         context.scrollToTop();
     }
-
-
-    // ========================================
-    // PUBLISH INTERNSHIP
-    // ========================================
 
     private void publishInternship(
             TextField titleField,
@@ -616,4 +591,3 @@ public final class OrganizationCreateInternshipController {
         }
     }
 }
-

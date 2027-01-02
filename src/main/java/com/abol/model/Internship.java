@@ -1,22 +1,8 @@
 package com.abol.model;
 
-// ========================================
-// 1. IMPORTS
-// ========================================
-
-// Java Time
 import java.time.LocalDate;
 
-
-// ========================================
-// 2. INTERNSHIP CLASS
-// ========================================
-
 public class Internship {
-
-    // ========================================
-    // 3. INTERNSHIP INFORMATION
-    // ========================================
 
     private String internshipId;
     private String title;
@@ -24,20 +10,10 @@ public class Internship {
     private String organizationName;
     private String description;
 
-
-    // ========================================
-    // 4. INTERNSHIP REQUIREMENTS
-    // ========================================
-
     private String requiredSkills;
     private String preferredFields;
     private String qualifications;
     private String category;
-
-
-    // ========================================
-    // 5. INTERNSHIP DETAILS
-    // ========================================
 
     private String location;
     private String duration;
@@ -50,62 +26,8 @@ public class Internship {
     private String experienceLevel;
     private String languages;
 
-
-    // ========================================
-    // 6. PUBLICATION INFORMATION
-    // ========================================
-
     private LocalDate publicationDate;
     private String status;
-
-
-    // ========================================
-    // 7. CONSTRUCTOR
-    // ========================================
-
-    public Internship(
-            String internshipId,
-            String title,
-            String organizationEmail,
-            String organizationName,
-            String description,
-            String requiredSkills,
-            String preferredFields,
-            String qualifications,
-            String category,
-            String location,
-            String duration,
-            String workingArrangement,
-            LocalDate deadline,
-            int availablePositions,
-            String instructions,
-            LocalDate publicationDate,
-            String status) {
-
-        this(
-                internshipId,
-                title,
-                organizationEmail,
-                organizationName,
-                description,
-                requiredSkills,
-                preferredFields,
-                qualifications,
-                category,
-                location,
-                duration,
-                workingArrangement,
-                deadline,
-                availablePositions,
-                instructions,
-                publicationDate,
-                status,
-                "",
-                "",
-                "",
-                ""
-        );
-    }
 
     public Internship(
             String internshipId,
@@ -156,11 +78,6 @@ public class Internship {
         this.experienceLevel = experienceLevel == null ? "" : experienceLevel;
         this.languages = languages == null ? "" : languages;
     }
-
-
-    // ========================================
-    // 8. GETTERS
-    // ========================================
 
     public String getInternshipId() {
         return internshipId;
@@ -246,11 +163,6 @@ public class Internship {
         return languages;
     }
 
-
-    // ========================================
-    // 9. SETTERS
-    // ========================================
-
     public void setTitle(String title) {
         this.title = title;
     }
@@ -319,4 +231,3 @@ public class Internship {
         this.languages = languages == null ? "" : languages;
     }
 }
-

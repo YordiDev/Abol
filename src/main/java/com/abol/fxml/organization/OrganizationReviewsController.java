@@ -39,10 +39,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Organization Reviews page: view student reviews, write reviews for interns worked with,
- * reply publicly, and manage reviews written by the organization.
- */
 public final class OrganizationReviewsController {
 
     private static final String FILTER_ABOUT_US = "Reviews About Us";
@@ -60,16 +56,6 @@ public final class OrganizationReviewsController {
     private String selectedReplyStatus = "All";
     private String selectedSort = "Newest First";
     private int currentPage = 1;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationReviewsController() {
-    }
-
-    OrganizationReviewsController(OrganizationDashboardContext context) {
-        this(context, null);
-    }
 
     OrganizationReviewsController(
             OrganizationDashboardContext context,

@@ -30,7 +30,6 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import static com.abol.fxml.student.StudentViews.*;
 
-// Dashboard landing page + Recommended For You full page.
 public final class StudentOverviewController {
 
     private  StudentDashboardContext context;
@@ -40,12 +39,6 @@ public final class StudentOverviewController {
 
     private Label savedStatNumberLabel;
     private VBox recommendationPreviewContainer;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentOverviewController() {
-    }
 
     StudentOverviewController(
             StudentDashboardContext context,
@@ -57,10 +50,6 @@ public final class StudentOverviewController {
         this.applications = applications;
         this.recommendedPage = new RecommendedInternshipsPage(context);
     }
-
-    // ========================================
-    // DASHBOARD PAGE
-    // ========================================
 
     void show() {
         context.pageContent.getChildren().clear();
@@ -120,7 +109,6 @@ public final class StudentOverviewController {
         HBox.setHgrow(applicationsStat, Priority.ALWAYS);
         HBox.setHgrow(savedStat, Priority.ALWAYS);
 
-        // Recommended For You section card
         Label recommendationTitle = sectionHeading("Recommended For You");
         Button viewRecommendations = textButton("View All");
         viewRecommendations.setOnAction(event -> dashboard.showBrowseInternships());
@@ -140,7 +128,6 @@ public final class StudentOverviewController {
         VBox recommendationSection = new VBox(16, recommendationHeader, recommendationPreviewContainer);
         recommendationSection.getStyleClass().add("content-card");
 
-        // Recent Applications section card
         Label recentTitle = sectionHeading("Recent Applications");
         Button viewApplications = textButton("View All");
         viewApplications.setOnAction(event -> dashboard.showApplications());
@@ -165,7 +152,6 @@ public final class StudentOverviewController {
         );
     }
 
-    // Called by StudentDashboardController.showRecommendedInternships()
     void showRecommended() {
         recommendedPage.show();
     }
@@ -209,10 +195,6 @@ public final class StudentOverviewController {
         );
         recommendationPreviewContainer.getChildren().add(previewCard);
     }
-
-    // ========================================
-    // STAT CARD
-    // ========================================
 
     private VBox createStatCard(
             String title,
@@ -277,10 +259,6 @@ public final class StudentOverviewController {
         }
         return card;
     }
-
-    // ========================================
-    // WEEK 3: RECOMMENDED SUBCLASS
-    // ========================================
 
     private static final class RecommendedInternshipsPage
             extends StudentBrowseInternshipsController.StudentInternshipPage {

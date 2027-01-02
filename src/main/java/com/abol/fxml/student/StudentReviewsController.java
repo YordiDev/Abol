@@ -38,10 +38,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Student Reviews page: review organizations the student has worked with,
- * view and reply to reviews from organizations, and browse community reviews.
- */
 public final class StudentReviewsController {
 
     private static final String FILTER_MY_REVIEWS = "Reviews I Wrote";
@@ -58,16 +54,6 @@ public final class StudentReviewsController {
     private String selectedRating = "All Ratings";
     private String selectedSort = "Newest First";
     private int currentPage = 1;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentReviewsController() {
-    }
-
-    StudentReviewsController(StudentDashboardContext context) {
-        this(context, null);
-    }
 
     StudentReviewsController(
             StudentDashboardContext context,

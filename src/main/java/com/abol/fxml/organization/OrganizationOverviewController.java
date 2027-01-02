@@ -37,7 +37,6 @@ import static com.abol.fxml.organization.OrganizationViews.*;
 
 import com.abol.fxml.organization.OrganizationFindStudentsController.StudentMatch;
 
-// Dashboard landing page.
 public final class OrganizationOverviewController {
 
     private  OrganizationDashboardContext context;
@@ -46,12 +45,6 @@ public final class OrganizationOverviewController {
     private  OrganizationApplicationsController applications;
 
     private Internship selectedInternship;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationOverviewController() {
-    }
 
     OrganizationOverviewController(
             OrganizationDashboardContext context,
@@ -64,11 +57,6 @@ public final class OrganizationOverviewController {
         this.findStudents = findStudents;
         this.applications = applications;
     }
-
-
-    // ========================================
-    // SHOW DASHBOARD
-    // ========================================
 
     void show() {
 
@@ -92,11 +80,6 @@ public final class OrganizationOverviewController {
 
         context.scrollToTop();
     }
-
-
-    // ========================================
-    // WELCOME SECTION
-    // ========================================
 
     private VBox createWelcomeSection() {
 
@@ -161,11 +144,6 @@ public final class OrganizationOverviewController {
         return section;
     }
 
-
-    // ========================================
-    // DASHBOARD STATISTICS SECTION
-    // ========================================
-
     private GridPane createStatisticsSection() {
 
         GridPane grid = new GridPane();
@@ -202,7 +180,6 @@ public final class OrganizationOverviewController {
         VBox totalCard = createStatisticCard(
                 "Total Applications",
                 String.valueOf(totalApplications),
-                "All applications received",
                 "applications",
                 FontAwesomeSolid.FILE_ALT,
                 "stat-icon-blue"
@@ -211,7 +188,6 @@ public final class OrganizationOverviewController {
         VBox newCard = createStatisticCard(
                 "New Applicants",
                 String.valueOf(newApplications),
-                "Applications awaiting review",
                 "new",
                 FontAwesomeSolid.USERS,
                 "stat-icon-cyan"
@@ -220,7 +196,6 @@ public final class OrganizationOverviewController {
         VBox internshipCard = createStatisticCard(
                 "Active Internships",
                 String.valueOf(activeInternships),
-                "Currently published internships",
                 "internships",
                 FontAwesomeSolid.BRIEFCASE,
                 "stat-icon-purple"
@@ -229,7 +204,6 @@ public final class OrganizationOverviewController {
         VBox studentCard = createStatisticCard(
                 "Recommended Students",
                 String.valueOf(recommendedStudents),
-                "Students matching your requirements",
                 "students",
                 FontAwesomeSolid.USER_CHECK,
                 "stat-icon-green"
@@ -243,15 +217,9 @@ public final class OrganizationOverviewController {
         return grid;
     }
 
-
-    // ========================================
-    // CREATE STATISTIC CARD
-    // ========================================
-
     private VBox createStatisticCard(
             String title,
             String number,
-            String description,
             String destination,
             FontAwesomeSolid iconCode,
             String iconStyle
@@ -357,11 +325,6 @@ public final class OrganizationOverviewController {
         return card;
     }
 
-
-    // ========================================
-    // DASHBOARD CONTENT SECTIONS
-    // ========================================
-
     private HBox createDashboardSections() {
 
         HBox sections = new HBox(20);
@@ -397,11 +360,6 @@ public final class OrganizationOverviewController {
 
         return sections;
     }
-
-
-    // ========================================
-    // RECRUITMENT OVERVIEW
-    // ========================================
 
     private VBox createRecruitmentSection() {
 
@@ -510,11 +468,6 @@ public final class OrganizationOverviewController {
         return section;
     }
 
-
-    // ========================================
-    // ADD RECRUITMENT STATUS CARD
-    // ========================================
-
     private void addRecruitmentStatus(
             GridPane grid,
             String title,
@@ -560,11 +513,6 @@ public final class OrganizationOverviewController {
         grid.add(card, column, row);
     }
 
-
-    // ========================================
-    // COUNT APPLICATIONS
-    // ========================================
-
     private int countApplications(ApplicationStatus status) {
 
         int count = 0;
@@ -578,11 +526,6 @@ public final class OrganizationOverviewController {
 
         return count;
     }
-
-
-    // ========================================
-    // RECOMMENDED STUDENTS SECTION
-    // ========================================
 
     private VBox createRecommendedSection() {
 
@@ -701,11 +644,6 @@ public final class OrganizationOverviewController {
         return section;
     }
 
-
-    // ========================================
-    // CREATE INTERNSHIP COMBO BOX
-    // ========================================
-
     private ComboBox<Internship> createInternshipComboBox() {
 
         ComboBox<Internship> comboBox = new ComboBox<>();
@@ -795,11 +733,6 @@ public final class OrganizationOverviewController {
         return comboBox;
     }
 
-
-    // ========================================
-    // UPDATE RECOMMENDED STUDENT
-    // ========================================
-
     private void updateRecommendedStudent(
             VBox container,
             Internship internship
@@ -834,11 +767,6 @@ public final class OrganizationOverviewController {
                 createRecommendedStudentCard(bestMatch)
         );
     }
-
-
-    // ========================================
-    // CREATE RECOMMENDED STUDENT CARD
-    // ========================================
 
     private VBox createRecommendedStudentCard(
             StudentMatch match
@@ -967,11 +895,6 @@ public final class OrganizationOverviewController {
         return card;
     }
 
-
-    // ========================================
-    // CREATE STUDENT INFORMATION COLUMN
-    // ========================================
-
     private VBox createStudentInfoColumn(
             String title,
             String value
@@ -1008,11 +931,6 @@ public final class OrganizationOverviewController {
 
         return column;
     }
-
-
-    // ========================================
-    // RECENT APPLICATIONS SECTION
-    // ========================================
 
     private VBox createRecentApplicationsSection() {
 
@@ -1113,11 +1031,6 @@ public final class OrganizationOverviewController {
         return section;
     }
 
-
-    // ========================================
-    // APPLICATION TABLE HEADER
-    // ========================================
-
     private HBox createApplicationTableHeader() {
 
         HBox row = new HBox(10);
@@ -1136,11 +1049,6 @@ public final class OrganizationOverviewController {
 
         return row;
     }
-
-
-    // ========================================
-    // APPLICATION TABLE ROW
-    // ========================================
 
     private HBox createApplicationRow(
             Application application
@@ -1275,11 +1183,6 @@ public final class OrganizationOverviewController {
         );
     }
 
-
-    // ========================================
-    // CREATE TABLE CELL
-    // ========================================
-
     private Label createTableHeaderCell(
             String text,
             double grow
@@ -1320,11 +1223,6 @@ public final class OrganizationOverviewController {
 
         return label;
     }
-
-
-    // ========================================
-    // CREATE APPLICATION STATUS
-    // ========================================
 
     private HBox createApplicationStatus(
             ApplicationStatus status
@@ -1399,4 +1297,3 @@ public final class OrganizationOverviewController {
         return container;
     }
 }
-

@@ -1,6 +1,5 @@
 package com.abol.fxml.student;
 
-// Row model for the applications table.
 public class StudentApplicationRow {
 
     private final String internship;
@@ -8,14 +7,6 @@ public class StudentApplicationRow {
     private final String organizationEmail;
     private final String dateApplied;
     private final String status;
-
-    public StudentApplicationRow(
-            String internship,
-            String organization,
-            String dateApplied,
-            String status) {
-        this(internship, organization, "", dateApplied, status);
-    }
 
     public StudentApplicationRow(
             String internship,
@@ -51,4 +42,3 @@ public class StudentApplicationRow {
         return status;
     }
 }
-

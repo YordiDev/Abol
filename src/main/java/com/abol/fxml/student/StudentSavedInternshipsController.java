@@ -4,17 +4,9 @@ import com.abol.model.Internship;
 
 import java.util.List;
 
-// Saved Internships page: inherits rendering, pagination, and live unsave sync
-// from StudentBrowseInternshipsController.StudentInternshipPage.
 public final class StudentSavedInternshipsController {
 
     private  SavedInternshipsPage savedInternshipsPage;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentSavedInternshipsController() {
-    }
 
     StudentSavedInternshipsController(StudentDashboardContext context) {
         this.savedInternshipsPage = new SavedInternshipsPage(context);
@@ -61,7 +53,7 @@ public final class StudentSavedInternshipsController {
 
         @Override
         protected void onAfterSaveToggled() {
-            // Immediately remove unsaved internships from the page.
+
             refreshCards();
         }
     }

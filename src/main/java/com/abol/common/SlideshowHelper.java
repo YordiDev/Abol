@@ -15,9 +15,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
-/**
- * Shared animated Ken Burns slideshow helper used by Login, Student Signup, and Organization Signup.
- */
 public final class SlideshowHelper {
 
     private static final Duration SLIDE_INTERVAL = Duration.seconds(5);
@@ -56,9 +53,6 @@ public final class SlideshowHelper {
         this.animateTextSlideUp = animateTextSlideUp;
     }
 
-    /**
-     * Applies rounded corner clipping that stays synced to a container's dimensions.
-     */
     public static void applyRoundedClip(Region container, double arc) {
         if (container == null) {
             return;
@@ -71,9 +65,6 @@ public final class SlideshowHelper {
         container.setClip(clip);
     }
 
-    /**
-     * Initializes slide visibility and text, then starts the automatic slideshow.
-     */
     public void start() {
         stop();
         if (slidePanes.length == 0 || titles.length == 0) {
@@ -105,9 +96,6 @@ public final class SlideshowHelper {
         timeline.play();
     }
 
-    /**
-     * Stops all active slideshow timers and transitions.
-     */
     public void stop() {
         if (timeline != null) {
             timeline.stop();
@@ -123,9 +111,6 @@ public final class SlideshowHelper {
         }
     }
 
-    /**
-     * Advances to the next slide with cross-fade and Ken Burns zoom animation.
-     */
     public void nextSlide() {
         if (slidePanes.length == 0 || titles.length == 0) {
             return;
@@ -133,9 +118,6 @@ public final class SlideshowHelper {
         showSlide((currentIndex + 1) % slidePanes.length);
     }
 
-    /**
-     * Transitions smoothly to the given slide index.
-     */
     public void showSlide(int index) {
         if (slidePanes.length == 0 || titles.length == 0) {
             return;

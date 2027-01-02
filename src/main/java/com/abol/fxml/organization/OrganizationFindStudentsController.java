@@ -48,10 +48,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Organization Find Students page: skill matching plus searchable, filterable, sortable,
- * paginated student directory with profile details and direct messaging.
- */
 public final class OrganizationFindStudentsController {
 
     static final String SCOPE_ALL_STUDENTS = "All Students";
@@ -80,16 +76,6 @@ public final class OrganizationFindStudentsController {
     private int currentPage = 1;
 
     private final Map<String, Properties> profileCache = new HashMap<>();
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public OrganizationFindStudentsController() {
-    }
-
-    OrganizationFindStudentsController(OrganizationDashboardContext context) {
-        this(context, null);
-    }
 
     OrganizationFindStudentsController(
             OrganizationDashboardContext context,
@@ -161,10 +147,6 @@ public final class OrganizationFindStudentsController {
             this.matchingSkills = matchingSkills == null ? new ArrayList<>() : matchingSkills;
         }
     }
-
-    // ========================================
-    // FIND STUDENTS DIRECTORY PAGE
-    // ========================================
 
     void show() {
         show(SCOPE_ALL_STUDENTS);
@@ -608,7 +590,7 @@ public final class OrganizationFindStudentsController {
                     "Reviews & Ratings"
             ));
         } catch (IOException ignored) {
-            // Ignore review loading errors
+
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -622,10 +604,6 @@ public final class OrganizationFindStudentsController {
         dialog.getDialogPane().setContent(scroll);
         dialog.showAndWait();
     }
-
-    // ========================================
-    // EXISTING API USED BY OrganizationOverviewController
-    // ========================================
 
     List<StudentMatch> getRecommendedStudents(Internship internship) {
         List<StudentMatch> matches = new ArrayList<>();
@@ -668,7 +646,7 @@ public final class OrganizationFindStudentsController {
                         matchingSkills.size() * 2 + bonusScore
                 ));
             } catch (IOException ignored) {
-                // Skip unreadable profile.
+
             }
         }
 
@@ -747,26 +725,6 @@ public final class OrganizationFindStudentsController {
         openStudentProfileDialog(new StudentCardData(match.student, profile, match.matchingSkills), false);
     }
 
-    void showStudentContact(StudentMatch match) {
-        if (match == null) {
-            return;
-        }
-        if (dashboard != null) {
-            MessageRequestHelper.handleContactAction(
-                    currentOrgEmail(),
-                    currentOrgName(),
-                    "ORGANIZATION",
-                    match.student.getEmail(),
-                    match.fullName,
-                    "STUDENT",
-                    email -> dashboard.openMessagesWith(email),
-                    dashboard::refreshNotificationBadge
-            );
-        } else {
-            showStudentDetails(match);
-        }
-    }
-
     private String currentOrgEmail() {
         return context != null && context.organization != null
                 ? TextUtils.safe(context.organization.getEmail())
@@ -803,10 +761,6 @@ public final class OrganizationFindStudentsController {
             this.matchScore = matchScore;
         }
     }
-
-    // ========================================
-    // HELPERS
-    // ========================================
 
     private List<StudentCardData> loadAllStudentData() {
         Map<String, List<String>> matchesByEmail = new HashMap<>();
@@ -948,7 +902,6 @@ public final class OrganizationFindStudentsController {
         row.setAlignment(Pos.CENTER_LEFT);
         return row;
     }
-
 
     private Set<String> collectDistinct(
             List<StudentCardData> items,

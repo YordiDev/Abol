@@ -40,9 +40,6 @@ import javafx.stage.Stage;
 
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 
-/**
- * Controller for the ABOL login screen.
- */
 public class LoginController {
 
     private static final String PASSWORD_ICON_CLASS = "password-toggle-icon";
@@ -73,9 +70,6 @@ public class LoginController {
     private Label slideDescription;
 
     @FXML
-    private VBox loginForm;
-
-    @FXML
     private ImageView logo;
 
     @FXML
@@ -95,9 +89,6 @@ public class LoginController {
 
     @FXML
     private Label passwordLabel;
-
-    @FXML
-    private StackPane passwordContainer;
 
     @FXML
     private PasswordField passwordField;
@@ -296,7 +287,7 @@ public class LoginController {
         } else {
             SceneNavigator.LoadedView view = SceneNavigator.load(SceneNavigator.ORGANIZATION_DASHBOARD_FXML);
             OrganizationDashboardController controller = view.getController();
-            controller.setApplication(primaryStage, organization, loginRoot);
+            controller.setApplication(primaryStage, organization);
             SceneNavigator.setRoot(primaryStage, view.getRoot(), "ABOL - Organization Dashboard");
         }
     }

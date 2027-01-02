@@ -14,9 +14,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Shared state for the student dashboard: signed-in student, loaded profile, and page area.
- */
 public final class StudentDashboardContext extends BaseDashboardContext {
 
     Student currentStudent;

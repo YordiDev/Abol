@@ -68,13 +68,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import static com.abol.fxml.student.StudentViews.*;
 
-// Browse Internships hub: OOP page hierarchy, filters, file-backed saved store,
-// shared card renderer, details view, and Google-Form-style apply page wired to ApplicationStorage.
 public final class StudentBrowseInternshipsController {
-
-    // ========================================
-    // SHARED CONSTANTS & CACHES
-    // ========================================
 
     static final int INTERNSHIPS_PER_PAGE = 10;
     private static final int MOTIVATION_MIN_CHARS = 50;
@@ -82,24 +76,15 @@ public final class StudentBrowseInternshipsController {
     private static final int NOTES_MAX_CHARS = 300;
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd MMM yyyy");
 
-    // Week 9: File separator ensures cross-platform path compatibility.
     private static final String SAVED_FILE_PATH =
             "data" + File.separator + "internships" + File.separator + "saved_internships.properties";
 
     private static final SavedInternshipStore SAVED_STORE = new SavedInternshipStore(SAVED_FILE_PATH);
     private static final Map<String, Properties> ORG_PROFILE_CACHE = new LinkedHashMap<>();
 
-    private  StudentDashboardContext context;
-    private  AllInternshipsPage allInternshipsPage;
-
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentBrowseInternshipsController() {
-    }
+    private final AllInternshipsPage allInternshipsPage;
 
     StudentBrowseInternshipsController(StudentDashboardContext context) {
-        this.context = context;
         this.allInternshipsPage = new AllInternshipsPage(context);
     }
 
@@ -107,20 +92,12 @@ public final class StudentBrowseInternshipsController {
         allInternshipsPage.show();
     }
 
-    // ========================================
-    // CSS-BASED ICON HELPER
-    // ========================================
-
     private static FontIcon createIcon(FontAwesomeSolid iconCode, int size, String styleClass) {
         FontIcon icon = new FontIcon(iconCode);
         icon.setIconSize(size);
         icon.getStyleClass().add(styleClass);
         return icon;
     }
-
-    // ========================================
-    // WEEK 8: USER-DEFINED EXCEPTIONS
-    // ========================================
 
     static final class ApplicationValidationException extends RuntimeException {
         ApplicationValidationException(String message) {
@@ -133,10 +110,6 @@ public final class StudentBrowseInternshipsController {
             super(message, cause);
         }
     }
-
-    // ========================================
-    // SAVED INTERNSHIPS STORE (FILE I/O)
-    // ========================================
 
     static final class SavedInternshipStore {
         private final String filePath;
@@ -287,10 +260,6 @@ public final class StudentBrowseInternshipsController {
         }
     }
 
-    // ========================================
-    // SHARED STATIC SAVED, APPLICATION & DATA HELPERS
-    // ========================================
-
     static boolean isSaved(String studentEmail, String internshipId) {
         return SAVED_STORE.isSaved(studentEmail, internshipId);
     }
@@ -407,15 +376,6 @@ public final class StudentBrowseInternshipsController {
         return tokens;
     }
 
-    // ========================================
-    // ABSTRACT BASE PAGE CLASS
-    // ========================================
-
-    /**
-     * Template Method pattern base class for student internship listing pages.
-     * Defines the shared toolbar, pagination, and card-rendering flow while subclasses
-     * provide page-specific titles, empty states, loading, filtering, and sorting.
-     */
     abstract static class StudentInternshipPage {
         protected final StudentDashboardContext context;
         protected VBox cardsContainer;
@@ -574,10 +534,6 @@ public final class StudentBrowseInternshipsController {
             }
         }
     }
-
-    // ========================================
-    // BROWSE ALL INTERNSHIPS PAGE SUBCLASS
-    // ========================================
 
     private static final class AllInternshipsPage extends StudentInternshipPage {
         private boolean filtersExpanded = false;
@@ -927,10 +883,6 @@ public final class StudentBrowseInternshipsController {
         }
     }
 
-    // ========================================
-    // SHARED ORGANIZATION-STYLE CARD BUILDER
-    // ========================================
-
     static Node buildSharedCard(
             StudentDashboardContext context,
             Internship internship,
@@ -1083,10 +1035,6 @@ public final class StudentBrowseInternshipsController {
         return chip;
     }
 
-    // ========================================
-    // INTERNSHIP DETAILS VIEW
-    // ========================================
-
     static void showDetailsFor(
             StudentDashboardContext context,
             Internship internship,
@@ -1190,7 +1138,6 @@ public final class StudentBrowseInternshipsController {
             }
         }
 
-        // Bottom Actions: Save Internship on LEFT, Apply Now / Applied on RIGHT
         boolean savedNow = isSaved(studentEmail, internship.getInternshipId());
         Button saveBtn = new Button(savedNow ? "Saved" : "Save Internship");
         saveBtn.setGraphic(createIcon(FontAwesomeSolid.BOOKMARK, 13, "internship-save-icon"));
@@ -1264,10 +1211,6 @@ public final class StudentBrowseInternshipsController {
 
         return new VBox(6, headingLabel, bodyLabel);
     }
-
-    // ========================================
-    // GOOGLE-FORM-STYLE APPLY NOW VIEW
-    // ========================================
 
     private static void showApplyForm(
             StudentDashboardContext context,
@@ -1516,7 +1459,6 @@ public final class StudentBrowseInternshipsController {
         return new VBox(4, label, node);
     }
 
-    // Flat white bordered TextField styled via CSS class to prevent double inner focus box.
     private static TextField createFlatTextField(String initialValue, String prompt) {
         TextField field = new TextField(initialValue == null ? "" : initialValue);
         field.setPromptText(prompt);
@@ -1525,7 +1467,6 @@ public final class StudentBrowseInternshipsController {
         return field;
     }
 
-    // Flat white bordered TextArea styled via CSS class to prevent double inner focus box.
     private static TextArea createFlatTextArea(String prompt) {
         TextArea area = new TextArea();
         area.setPromptText(prompt);
@@ -1559,10 +1500,6 @@ public final class StudentBrowseInternshipsController {
         StackPane.setMargin(counter, new Insets(0, 12, 8, 0));
         return stack;
     }
-
-    // ========================================
-    // STRING HELPERS
-    // ========================================
 
     static String safe(String value) {
         return TextUtils.safe(value);

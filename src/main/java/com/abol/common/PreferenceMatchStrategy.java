@@ -6,10 +6,6 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.function.Function;
 
-/**
- * Concrete RecommendationStrategy that ranks internships using student keywords
- * plus location, work arrangement, compensation, time commitment, experience, and languages.
- */
 public final class PreferenceMatchStrategy implements RecommendationStrategy {
 
     @Override

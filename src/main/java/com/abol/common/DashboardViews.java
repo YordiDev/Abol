@@ -13,10 +13,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared UI factory methods used across all dashboards.
- * Visual styling is applied strictly through CSS classes and AppFonts.
- */
 public class DashboardViews {
 
     protected DashboardViews() {

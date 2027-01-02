@@ -4,10 +4,6 @@ import javafx.scene.text.Font;
 
 import java.io.InputStream;
 
-/**
- * Loads bundled Poppins font weights and provides consistent semantic typography
- * sizes and weights across every screen in the application.
- */
 public class AppFonts {
 
     private static final String[] FONT_FILES = {
@@ -33,15 +29,11 @@ public class AppFonts {
                     Font.loadFont(stream, 14);
                 }
             } catch (Exception ignored) {
-                // Skip unreadable font resource.
+
             }
         }
         fontsLoaded = true;
     }
-
-    // ========================================
-    // SEMANTIC ROLE FONTS (UNIFIED SCALE)
-    // ========================================
 
     public static Font heroSlideHeading() {
         return poppinsBold(36);
@@ -71,20 +63,12 @@ public class AppFonts {
         return poppinsSemiBold(18);
     }
 
-    public static Font accordionHeading() {
-        return poppinsSemiBold(15);
-    }
-
     public static Font cardTitle() {
         return poppinsSemiBold(15);
     }
 
     public static Font kpiNumber() {
         return poppinsBold(26);
-    }
-
-    public static Font subKpiNumber() {
-        return poppinsBold(22);
     }
 
     public static Font description() {
@@ -127,28 +111,8 @@ public class AppFonts {
         return poppinsRegular(11);
     }
 
-    // ========================================
-    // POPPINS WEIGHT HELPERS
-    // ========================================
-
-    public static Font poppinsThin(double size) {
-        return Font.font("Poppins Thin", size);
-    }
-
-    public static Font poppinsExtraLight(double size) {
-        return Font.font("Poppins ExtraLight", size);
-    }
-
-    public static Font poppinsLight(double size) {
-        return Font.font("Poppins Light", size);
-    }
-
     public static Font poppinsRegular(double size) {
         return Font.font("Poppins", size);
-    }
-
-    public static Font poppinsMedium(double size) {
-        return Font.font("Poppins Medium", size);
     }
 
     public static Font poppinsSemiBold(double size) {
@@ -157,13 +121,5 @@ public class AppFonts {
 
     public static Font poppinsBold(double size) {
         return Font.font("Poppins Bold", size);
-    }
-
-    public static Font poppinsExtraBold(double size) {
-        return Font.font("Poppins ExtraBold", size);
-    }
-
-    public static Font poppinsBlack(double size) {
-        return Font.font("Poppins Black", size);
     }
 }

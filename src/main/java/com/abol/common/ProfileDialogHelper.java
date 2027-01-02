@@ -29,9 +29,6 @@ import javafx.scene.layout.VBox;
 
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 
-/**
- * Shared profile and contact dialog viewer for both Students and Organizations across all pages.
- */
 public final class ProfileDialogHelper {
 
     private ProfileDialogHelper() {
@@ -73,7 +70,7 @@ public final class ProfileDialogHelper {
             );
             return;
         }
-        // Fallback: check which profile properties file has data
+
         if (!loadOrgProfile(cleanEmail).isEmpty()) {
             showOrganizationProfile(cleanEmail, viewerEmail, viewerName, viewerRole, openChatWith, onRequestChanged);
         } else {
@@ -208,7 +205,7 @@ public final class ProfileDialogHelper {
                     "Reviews & Ratings"
             ));
         } catch (IOException ignored) {
-            // Ignore review loading errors
+
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -312,7 +309,7 @@ public final class ProfileDialogHelper {
                     "Reviews & Ratings"
             ));
         } catch (IOException ignored) {
-            // Ignore review loading errors
+
         }
 
         ScrollPane scroll = new ScrollPane(content);
@@ -392,7 +389,7 @@ public final class ProfileDialogHelper {
                 }
             }
         } catch (IOException ignored) {
-            // Fall back to properties files only.
+
         }
         return null;
     }

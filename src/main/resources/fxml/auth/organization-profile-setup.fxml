@@ -39,7 +39,6 @@
                           spacing="18"
                           styleClass="profile-content">
 
-                        <!-- HEADER ROW -->
                         <HBox alignment="CENTER_LEFT" spacing="16">
                             <VBox spacing="4" HBox.hgrow="ALWAYS">
                                 <Label fx:id="headingLabel"
@@ -64,7 +63,6 @@
                             </Button>
                         </HBox>
 
-                        <!-- SUMMARY BANNER (matches OrganizationProfileController) -->
                         <HBox alignment="CENTER_LEFT"
                               spacing="16"
                               styleClass="profile-summary-banner">
@@ -82,7 +80,6 @@
                             </VBox>
                         </HBox>
 
-                        <!-- ERROR MESSAGE -->
                         <Label fx:id="errorLabel"
                                managed="false"
                                maxWidth="Infinity"
@@ -90,7 +87,6 @@
                                visible="false"
                                wrapText="true"/>
 
-                        <!-- 1. ABOUT ORGANIZATION -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="aboutSectionTitle"
@@ -178,7 +174,6 @@
                             </VBox>
                         </VBox>
 
-                        <!-- 2. CONTACT & ONLINE PRESENCE -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="contactSectionTitle"
@@ -267,7 +262,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- 3. INTERNSHIP PROGRAM PREFERENCES -->
                         <VBox spacing="14" styleClass="content-card, profile-section-card">
                             <VBox spacing="2">
                                 <Label fx:id="internshipSectionTitle"
@@ -396,7 +390,6 @@
                             </GridPane>
                         </VBox>
 
-                        <!-- ACTIONS -->
                         <HBox alignment="CENTER_RIGHT"
                               spacing="12"
                               styleClass="profile-actions">

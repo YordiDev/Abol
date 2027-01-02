@@ -23,7 +23,6 @@
         <Insets top="24" right="32" bottom="24" left="32"/>
     </padding>
 
-    <!-- BACK LINK -->
     <top>
         <HBox alignment="CENTER_LEFT">
             <Button fx:id="backButton"
@@ -49,7 +48,6 @@
                 <Insets top="16" right="20" bottom="24" left="20"/>
             </padding>
 
-            <!-- LOGO -->
             <HBox alignment="CENTER"
                   spacing="8"
                   styleClass="common-logo">
@@ -65,7 +63,6 @@
                        styleClass="common-logo-text"/>
             </HBox>
 
-            <!-- PAGE HEADING -->
             <VBox alignment="CENTER" spacing="6">
                 <Label fx:id="heading"
                        text="Welcome to ABOL"
@@ -75,10 +72,8 @@
                        styleClass="common-text"/>
             </VBox>
 
-            <!-- ACCOUNT CARDS -->
             <HBox alignment="CENTER" spacing="24">
 
-                <!-- STUDENT CARD -->
                 <VBox fx:id="studentCard"
                       alignment="CENTER"
                       spacing="12"
@@ -110,7 +105,6 @@
                            styleClass="account-card-description, common-text"/>
                 </VBox>
 
-                <!-- ORGANIZATION CARD -->
                 <VBox fx:id="organizationCard"
                       alignment="CENTER"
                       spacing="12"
@@ -144,7 +138,6 @@
 
             </HBox>
 
-            <!-- LOGIN LINK -->
             <HBox alignment="CENTER" spacing="4">
                 <Label fx:id="alreadyAccountText"
                        text="Already have an account?"

@@ -19,18 +19,11 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared builder for the unified Search + Filters + Sort toolbar, collapsible inline
- * filter panel, result count label, and pagination bar across all directory and list pages.
- */
 public final class FilterBarHelper {
 
     private FilterBarHelper() {
     }
 
-    /**
-     * Pairs the outer styled search box HBox with its inner TextField.
-     */
     public static final class SearchBox {
         public final HBox box;
         public final TextField field;
@@ -41,9 +34,6 @@ public final class FilterBarHelper {
         }
     }
 
-    /**
-     * Creates the standard directory search box with leading magnifying-glass icon.
-     */
     public static SearchBox createSearchBox(String promptText, String initialValue) {
         TextField searchField = new TextField(TextUtils.safe(initialValue));
         searchField.setPromptText(promptText);
@@ -61,9 +51,6 @@ public final class FilterBarHelper {
         return new SearchBox(searchBox, searchField);
     }
 
-    /**
-     * Creates the standard Filters toggle button showing an optional active filter count badge.
-     */
     public static Button createFilterButton(int activeCount) {
         Button button = new Button(formatFilterButtonText(activeCount));
         button.setFont(AppFonts.buttonText());
@@ -75,18 +62,12 @@ public final class FilterBarHelper {
         return button;
     }
 
-    /**
-     * Updates the label of a Filters toggle button to reflect the current active filter count.
-     */
     public static void updateFilterButton(Button button, int activeCount) {
         if (button != null) {
             button.setText(formatFilterButtonText(activeCount));
         }
     }
 
-    /**
-     * Wires collapsible visibility/managed toggling between a Filters button and a filter panel.
-     */
     public static void bindFilterToggle(
             Button filterButton,
             VBox filterPanel,
@@ -104,9 +85,6 @@ public final class FilterBarHelper {
         });
     }
 
-    /**
-     * Creates the standard sort ComboBox styled with flat-input and Poppins typography.
-     */
     public static ComboBox<String> createSortCombo(String selected, String... options) {
         ComboBox<String> combo = new ComboBox<>();
         if (options != null && options.length > 0) {
@@ -119,9 +97,6 @@ public final class FilterBarHelper {
         return combo;
     }
 
-    /**
-     * Creates a full-width filter dropdown populated from a collection of options.
-     */
     public static ComboBox<String> createFilterCombo(
             Collection<String> options,
             String selected,
@@ -139,9 +114,6 @@ public final class FilterBarHelper {
         return combo;
     }
 
-    /**
-     * Creates a full-width filter dropdown populated from fixed options.
-     */
     public static ComboBox<String> createFilterCombo(String selected, String... options) {
         ComboBox<String> combo = new ComboBox<>();
         if (options != null && options.length > 0) {
@@ -154,18 +126,12 @@ public final class FilterBarHelper {
         return combo;
     }
 
-    /**
-     * Creates the standard horizontal toolbar row containing Search, Filters button, and Sort dropdown.
-     */
     public static HBox createToolbar(HBox searchBox, Button filterButton, ComboBox<String> sortCombo) {
         HBox toolbar = new HBox(10, searchBox, filterButton, sortCombo);
         toolbar.setAlignment(Pos.CENTER_LEFT);
         return toolbar;
     }
 
-    /**
-     * Creates an equal-column GridPane configured for inline filter controls.
-     */
     public static GridPane buildFilterGrid(int columns) {
         GridPane grid = new GridPane();
         grid.setHgap(14);
@@ -174,9 +140,6 @@ public final class FilterBarHelper {
         return grid;
     }
 
-    /**
-     * Wraps an input control with a consistent field label for the filter panel grid.
-     */
     public static VBox labeledFilter(String labelText, Node control) {
         Label label = new Label(labelText);
         label.setFont(AppFonts.fieldLabel());
@@ -184,9 +147,6 @@ public final class FilterBarHelper {
         return new VBox(5, label, control);
     }
 
-    /**
-     * Builds the collapsible inline filter card with Clear Filters and Apply Filters actions.
-     */
     public static VBox buildFilterPanel(GridPane grid, Runnable onClear, Runnable onApply) {
         Button clearBtn = DashboardViews.textButton("Clear Filters");
         clearBtn.setOnAction(event -> {
@@ -210,9 +170,6 @@ public final class FilterBarHelper {
         return panel;
     }
 
-    /**
-     * Creates the result count meta label placed directly below the toolbar / filter panel.
-     */
     public static Label createCountLabel(String text) {
         Label label = new Label(text);
         label.setFont(AppFonts.metaText());
@@ -220,9 +177,6 @@ public final class FilterBarHelper {
         return label;
     }
 
-    /**
-     * Builds the shared Previous / Page X of Y / Next pagination bar.
-     */
     public static HBox createPaginationBar(int pageNum, int totalPages, IntConsumer onPageSelected) {
         Button prev = new Button("Previous");
         prev.setFont(AppFonts.poppinsSemiBold(12));

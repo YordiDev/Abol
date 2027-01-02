@@ -8,9 +8,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
-/**
- * Student dashboard UI helper facade delegating shared primitives to DashboardViews and AlertUtils.
- */
 final class StudentViews extends DashboardViews {
 
     private StudentViews() {

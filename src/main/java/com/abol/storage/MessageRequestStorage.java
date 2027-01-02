@@ -9,16 +9,11 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
-import java.util.Set;
 import java.util.UUID;
 
-/**
- * Flat-file .properties storage for direct message requests between users.
- */
 public final class MessageRequestStorage {
 
     private static final String FILE_PATH = "data/messages/message_requests.properties";
@@ -92,10 +87,6 @@ public final class MessageRequestStorage {
         return requests;
     }
 
-    /**
-     * Finds the highest-priority request between two emails:
-     * ACCEPTED first, then latest PENDING, then latest DECLINED.
-     */
     public static MessageRequest findBetween(String emailA, String emailB) {
         if (emailA == null || emailA.isBlank() || emailB == null || emailB.isBlank()) {
             return null;
@@ -138,48 +129,6 @@ public final class MessageRequestStorage {
             }
         }
         return result;
-    }
-
-    public static List<MessageRequest> getOutgoingFor(String userEmail) throws IOException {
-        List<MessageRequest> result = new ArrayList<>();
-        if (userEmail == null || userEmail.isBlank()) {
-            return result;
-        }
-        for (MessageRequest request : loadRequests()) {
-            if (request.isOutgoingFrom(userEmail)) {
-                result.add(request);
-            }
-        }
-        return result;
-    }
-
-    public static Set<String> getAcceptedPartnerEmails(String userEmail) {
-        Set<String> partners = new LinkedHashSet<>();
-        if (userEmail == null || userEmail.isBlank()) {
-            return partners;
-        }
-        try {
-            for (MessageRequest request : loadRequests()) {
-                if (request.isAccepted()
-                        && (request.isIncomingFor(userEmail) || request.isOutgoingFrom(userEmail))) {
-                    String other = request.getOtherEmail(userEmail);
-                    if (!other.isBlank()) {
-                        partners.add(other.toLowerCase(Locale.ROOT));
-                    }
-                }
-            }
-        } catch (IOException ignored) {
-            // Return whatever was loaded.
-        }
-        return partners;
-    }
-
-    public static int countPendingIncoming(String userEmail) {
-        try {
-            return getPendingIncoming(userEmail).size();
-        } catch (IOException ignored) {
-            return 0;
-        }
     }
 
     public static void updateStatus(String requestId, MessageRequestStatus newStatus) throws IOException {

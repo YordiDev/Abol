@@ -38,11 +38,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Student Profile page: view and edit student information saved in StudentProfileStorage.
- * Shares identical options, controls, layout, and validation rules with StudentProfileSetupController
- * and OrganizationProfileController.
- */
 public final class StudentProfileController {
 
     private StudentDashboardContext context;
@@ -83,12 +78,6 @@ public final class StudentProfileController {
 
     private Label errorLabel;
 
-    /**
-     * Public no-arg constructor for Scene Builder and FXMLLoader.
-     */
-    public StudentProfileController() {
-    }
-
     StudentProfileController(
             StudentDashboardContext context,
             StudentDashboardController dashboard
@@ -124,7 +113,6 @@ public final class StudentProfileController {
                 ""
         );
 
-        // Header row
         Label heading = DashboardViews.heading("My Profile");
         Label subtitle = DashboardViews.bodyText(
                 "View and manage the information organizations see about you across the ABOL platform."
@@ -165,7 +153,6 @@ public final class StudentProfileController {
         );
         headerRow.setAlignment(Pos.CENTER_LEFT);
 
-        // Banner summary
         Label avatar = new Label(TextUtils.extractInitials(fullName, "ST"));
         avatar.setFont(AppFonts.poppinsBold(18));
         avatar.getStyleClass().add("profile-summary-avatar");
@@ -194,7 +181,6 @@ public final class StudentProfileController {
         errorLabel.setManaged(false);
         errorLabel.setWrapText(true);
 
-        // Build form fields
         fullNameField = createField(fullName, "Enter your full name", true);
         headlineField = createField(headline, "Enter your professional headline", true);
         emailField = createField(context.currentStudent.getEmail(), "Email", false);
@@ -333,7 +319,6 @@ public final class StudentProfileController {
         portfolioUrlField = createField(profile.getProperty("portfolioUrl", ""), "https://yourportfolio.com", true);
         linkedInUrlField = createField(profile.getProperty("linkedInUrl", ""), "https://linkedin.com/in/...", true);
 
-        // Section 1: Profile Details
         VBox profileDetailsSection = buildSection(
                 "Profile Details",
                 "Core identity and professional description visible to organizations.",
@@ -345,7 +330,6 @@ public final class StudentProfileController {
                 labeled("Biography", biographyArea)
         );
 
-        // Section 2: Skills And Languages
         VBox skillsSection = buildSection(
                 "Skills And Languages",
                 "Highlight your technical capabilities and spoken languages.",
@@ -355,7 +339,6 @@ public final class StudentProfileController {
                 )
         );
 
-        // Section 3: Education And Background
         VBox educationSection = buildSection(
                 "Education And Background",
                 "Your academic institution, field of study, and graduation timeline.",
@@ -367,14 +350,12 @@ public final class StudentProfileController {
                 )
         );
 
-        // Section 4: Experience
         VBox experienceSection = buildSection(
                 "Experience And Projects",
                 "Showcase past internships, personal projects, and key achievements.",
                 labeled("Experience, Projects And Achievements", experienceArea)
         );
 
-        // Section 5: Private Information
         VBox personalSection = buildSection(
                 "Private Information",
                 "Contact details and personal background kept secure.",
@@ -385,7 +366,6 @@ public final class StudentProfileController {
                 )
         );
 
-        // Section 6: Availability
         VBox availabilitySection = buildSection(
                 "Availability",
                 "Let organizations know when and how much you can contribute.",
@@ -395,7 +375,6 @@ public final class StudentProfileController {
                 )
         );
 
-        // Section 6B: Internship Preferences
         VBox preferencesSection = buildSection(
                 "Internship Preferences",
                 "Help match you with internships that fit your location, schedule, and goals.",
@@ -408,7 +387,6 @@ public final class StudentProfileController {
                 )
         );
 
-        // Section 7: Portfolio And Social Links
         VBox portfolioSection = buildSection(
                 "Portfolio And Social Links",
                 "Provide external links to your portfolio, GitHub, or LinkedIn profile.",
@@ -446,7 +424,7 @@ public final class StudentProfileController {
                 );
             }
         } catch (IOException ignored) {
-            // Ignore review load errors
+
         }
         context.scrollToTop();
     }

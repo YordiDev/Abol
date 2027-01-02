@@ -20,10 +20,6 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared helper for sending, accepting, declining, and displaying message connection requests.
- * Direct messaging is unlocked only once a request is accepted.
- */
 public final class MessageRequestHelper {
 
     private MessageRequestHelper() {
@@ -37,9 +33,6 @@ public final class MessageRequestHelper {
         return MessageRequestStorage.findBetween(userEmail, partnerEmail);
     }
 
-    /**
-     * Configures a primary/secondary action button based on current request status between two users.
-     */
     public static void configureActionButton(
             Button button,
             String currentUserEmail,
@@ -78,9 +71,6 @@ public final class MessageRequestHelper {
         }
     }
 
-    /**
-     * Handles clicking a Request / Accept / Message action button from any profile or directory view.
-     */
     public static void handleContactAction(
             String myEmail,
             String myName,
@@ -145,9 +135,6 @@ public final class MessageRequestHelper {
         }
     }
 
-    /**
-     * Opens a styled dialog allowing the user to send a message request with an optional intro note.
-     */
     public static boolean openSendRequestDialog(
             String senderEmail,
             String senderName,

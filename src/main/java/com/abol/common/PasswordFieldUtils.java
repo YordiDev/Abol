@@ -7,17 +7,11 @@ import javafx.scene.control.TextField;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared helper for toggling visibility between a PasswordField and its paired plain TextField.
- */
 public final class PasswordFieldUtils {
 
     private PasswordFieldUtils() {
     }
 
-    /**
-     * Toggles password visibility using a FontIcon and returns the new visible state.
-     */
     public static boolean toggle(
             PasswordField passwordField,
             TextField visibleField,
@@ -31,9 +25,6 @@ public final class PasswordFieldUtils {
         return showPlainText;
     }
 
-    /**
-     * Toggles password visibility using a Button graphic FontIcon and returns the new visible state.
-     */
     public static boolean toggle(
             PasswordField passwordField,
             TextField visibleField,
@@ -58,9 +49,6 @@ public final class PasswordFieldUtils {
         return showPlainText;
     }
 
-    /**
-     * Creates a configured FontIcon for an initially hidden password toggle button.
-     */
     public static FontIcon createHiddenIcon(int iconSize, String iconStyleClass) {
         FontIcon icon = new FontIcon(FontAwesomeSolid.EYE_SLASH);
         if (iconSize > 0) {
@@ -72,9 +60,6 @@ public final class PasswordFieldUtils {
         return icon;
     }
 
-    /**
-     * Reads the active password text regardless of whether it is currently masked or shown.
-     */
     public static String getPasswordText(PasswordField passwordField, TextField visibleField) {
         if (passwordField != null && passwordField.isVisible()) {
             return passwordField.getText() == null ? "" : passwordField.getText();

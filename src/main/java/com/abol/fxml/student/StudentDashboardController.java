@@ -11,10 +11,6 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-/**
- * Main shell controller for the Student Dashboard.
- * Inherits shared header, sidebar active state, notifications, and logout behavior.
- */
 public class StudentDashboardController extends BaseDashboardController {
 
     private static final String DEFAULT_INITIALS = "ST";
@@ -146,15 +142,6 @@ public class StudentDashboardController extends BaseDashboardController {
         setActiveButton(browseButton);
         refreshNotificationBadge();
         browseInternships.show();
-    }
-
-    void showRecommendedInternships() {
-        if (overview == null) {
-            return;
-        }
-        setActiveButton(dashboardButton);
-        refreshNotificationBadge();
-        overview.showRecommended();
     }
 
     @FXML

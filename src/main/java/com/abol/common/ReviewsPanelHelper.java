@@ -22,17 +22,11 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-/**
- * Shared UI helpers for rendering star ratings, summary breakdown cards, and review cards.
- */
 public final class ReviewsPanelHelper {
 
     private ReviewsPanelHelper() {
     }
 
-    /**
-     * Builds a read-only row of 5 star icons reflecting the given rating (1..5).
-     */
     public static HBox createStarRow(int rating, int iconSize) {
         HBox row = new HBox(3);
         row.setAlignment(Pos.CENTER_LEFT);
@@ -45,9 +39,6 @@ public final class ReviewsPanelHelper {
         return row;
     }
 
-    /**
-     * Builds an interactive 1..5 star selector and notifies onRatingChanged whenever clicked.
-     */
     public static HBox createStarPicker(int initialRating, IntConsumer onRatingChanged) {
         int[] selected = {Math.max(1, Math.min(5, initialRating))};
         Button[] buttons = new Button[5];
@@ -83,9 +74,6 @@ public final class ReviewsPanelHelper {
         return container;
     }
 
-    /**
-     * Builds a rating overview card containing the average score, total count, and 5-to-1 breakdown bars.
-     */
     public static HBox createSummaryCard(List<Review> reviews, String subtitle) {
         double average = ReviewStorage.calculateAverageRating(reviews);
         int total = reviews == null ? 0 : reviews.size();
@@ -142,9 +130,6 @@ public final class ReviewsPanelHelper {
         return card;
     }
 
-    /**
-     * Builds a styled review card displaying metadata, star rating, comment, optional reply, and action slot.
-     */
     public static VBox createReviewCard(
             Review review,
             boolean showOrganizationName,
@@ -153,9 +138,6 @@ public final class ReviewsPanelHelper {
         return createReviewCard(review, showOrganizationName, actionsRow, null, null);
     }
 
-    /**
-     * Builds a styled review card with a click handler on the primary profile avatar and name.
-     */
     public static VBox createReviewCard(
             Review review,
             boolean showOrganizationName,
@@ -165,9 +147,6 @@ public final class ReviewsPanelHelper {
         return createReviewCard(review, showOrganizationName, actionsRow, onProfileClicked, null);
     }
 
-    /**
-     * Builds a styled review card with click handlers for primary profile and optional secondary reviewer link.
-     */
     public static VBox createReviewCard(
             Review review,
             boolean showOrganizationName,
@@ -292,10 +271,6 @@ public final class ReviewsPanelHelper {
         return card;
     }
 
-    /**
-     * Builds a review slider with average rating summary, 5-star row, review count,
-     * and animated/interactive carousel navigation (< and >) for cycling through reviews.
-     */
     public static VBox createReviewSliderSection(
             List<Review> reviews,
             boolean showOrganizationName,

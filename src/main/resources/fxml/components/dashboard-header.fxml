@@ -21,7 +21,7 @@
     </HBox>
     <Region HBox.hgrow="ALWAYS" />
     <StackPane styleClass="notification-bell-wrap">
-        <Button fx:id="notificationsButton" onAction="#handleNotifications" styleClass="top-icon-button">
+        <Button onAction="#handleNotifications" styleClass="top-icon-button">
             <graphic>
                 <FontIcon iconLiteral="fas-bell" iconSize="18" />
             </graphic>

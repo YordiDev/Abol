@@ -2,9 +2,6 @@ package com.abol.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Domain model representing a request to unlock direct messaging between two users.
- */
 public class MessageRequest {
 
     private final String requestId;

@@ -31,10 +31,6 @@ import javafx.scene.control.TextFormatter;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
-/**
- * Controller for the student profile setup screen.
- * Mirrors the card layout, options, and validation rules of StudentProfileController.
- */
 public class StudentProfileSetupController {
 
     private static final int BIOGRAPHY_LIMIT = 500;
@@ -267,10 +263,6 @@ public class StudentProfileSetupController {
         applyFonts();
 
         hideError();
-    }
-
-    public void setApplication(Stage stage, Student student) {
-        setApplication(stage, student, null);
     }
 
     public void setApplication(Stage stage, Student student, Parent loginRoot) {
